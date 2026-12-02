@@ -245,7 +245,7 @@ Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Reques
 
 `TODO:` o grupo deve preencher com honestidade. Se a IA não foi usada, declarar.
 
-| Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |
+| Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
 | `TODO` | `TODO` | `TODO` |
 
