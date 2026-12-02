@@ -1,1 +1,256 @@
-# Projeto-ada-grupo2
+# FlowStock
+
+Sistema de priorização logística e simulação de expedição de materiais industriais.
+
+Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividade Principal 2: um sistema com estruturas de dados.
+
+> **Status:** rascunho do planejamento (Marco 2). As seções marcadas com `TODO` serão preenchidas conforme o projeto for implementado.
+
+---
+
+## 1. Descrição do sistema
+
+Em uma operação industrial, vários materiais aguardam transporte ao mesmo tempo, e nem todos podem sair primeiro. O FlowStock ajuda a decidir **qual material deve ser expedido primeiro**, considerando a urgência e o tempo de espera de cada um, e verifica se existe um **veículo disponível e compatível** (peso e volume) para levá-lo.
+
+O sistema:
+
+1. calcula a prioridade de cada material pendente;
+2. organiza os materiais em uma fila de prioridade;
+3. indica o material de maior prioridade e justifica a pontuação;
+4. encontra um veículo compatível;
+5. simula a expedição, atualiza os estados e registra o histórico.
+
+**Para quem:** equipes de logística que precisam decidir a ordem de saída de materiais.
+
+### Fora do escopo (evolução futura)
+
+CRUD completo, autenticação e perfis de acesso, otimização de rotas, agrupamento de cargas, gestão completa de estoque e manutenção, dashboard avançado e deploy público.
+
+---
+
+## 2. Como a prioridade é calculada
+
+```
+P = U + 3 × T
+```
+
+- **U** (urgência): baixa = 10, média = 20, alta = 30, urgente = 40
+- **T**: dias de espera, calculados a partir de uma data de referência comum
+
+Desempate: vence o material mais antigo; se persistir, o menor código.
+
+Disponibilidade e capacidade do veículo **não entram na pontuação**: são restrições de viabilidade.
+
+| Material            | Urgência | Dias | Pontos |
+|---------------------|----------|------|--------|
+| Rolamento           | Média    | 12   | 56     |
+| Componente mecânico | Urgente  | 2    | 46     |
+| Peça de reposição   | Alta     | 5    | 45     |
+| Equipamento         | Baixa    | 8    | 34     |
+
+> Os pesos da fórmula são ilustrativos e podem ser ajustados pelo grupo.
+
+---
+
+## 3. Arquitetura
+
+```
+Navegador (HTML/CSS/JS)
+        │  fetch
+        ▼
+API HTTP (Node.js + Express)
+        │
+        ▼
+Serviços JavaScript (catálogo, prioridade, expedição, relatórios)
+        │
+        ▼
+Repositórios (pg)  ──►  PostgreSQL
+```
+
+- A **classificação e a compatibilidade** são feitas em JavaScript, não em SQL.
+- O navegador nunca acessa o banco diretamente.
+- A API também serve os arquivos estáticos do frontend (evita configurar CORS).
+
+### Estrutura de pastas (planejada)
+
+```
+public/       frontend (index.html, styles.css, app.js)
+src/
+  materials/  catálogo de materiais
+  transport/  veículos e compatibilidade
+  priority/   cálculo, fila própria e recursão
+  dispatch/   expedição
+  reports/    resumos
+  database/   conexão e repositórios
+  routes/     rotas da API
+  app.js
+database/     schema.sql e seed.sql
+tests/
+docs/
+.env.example
+README.md
+```
+
+### API mínima
+
+| Método e rota          | Ação                                                        |
+|------------------------|-------------------------------------------------------------|
+| `GET /api/materials`   | Lista materiais (`?id=` busca por código)                   |
+| `GET /api/vehicles`    | Lista veículos e estados                                    |
+| `GET /api/priority`    | Ranking de materiais pendentes com pontuação                |
+| `POST /api/dispatch`   | Expede o primeiro material viável                           |
+| `GET /api/dispatches`  | Histórico de expedições                                     |
+| `GET /api/summary`     | Totais e peso total dos pendentes (calculado recursivamente) |
+
+### Modelo de dados
+
+- **Material:** `{ id, name, arrivalDate, urgency, weight, volume, status }` com status `pending` ou `dispatched`
+- **Veículo:** `{ id, maxWeight, maxVolume, status }` com status `available`, `busy` ou `maintenance`
+- Unidades: kg e m³; datas em ISO 8601
+
+Tabelas PostgreSQL: `materials`, `vehicles` e `dispatches` (um material tem no máximo uma expedição; um veículo pode ter várias).
+
+---
+
+## 4. Estruturas de dados usadas
+
+| Estrutura | Onde é usada | Por que foi escolhida |
+|-----------|--------------|-----------------------|
+| **Object** | Representa materiais, veículos, itens da fila e respostas | Agrupa os atributos de cada registro de forma clara |
+| **Map** | Índice de materiais por código | Busca por código em O(1) em média, sem percorrer a lista |
+| **Array** | Lista de veículos, histórico de expedições, resultados de consultas | Percurso sequencial simples para filtrar veículos compatíveis |
+| **Fila de prioridade (feita do zero)** | Ordena os materiais pendentes para expedição | Permite consultar e remover o de maior prioridade sem reordenar a cada consulta |
+| **Set** (opcional) | Evitar repetir IDs na mesma rodada de expedição | Verificação de pertencimento em O(1); só entra se for necessário |
+
+### Estrutura feita do zero
+
+A **fila de prioridade** é implementada pelo grupo com **funções e objetos, sem classes**. Internamente usa um array ordenado, mas ele fica encapsulado: quem usa a fila só acessa por `enqueue`, `dequeue`, `peek`, `size`, `isEmpty` e `toArray`. A regra de acesso é "sai primeiro quem tem maior pontuação".
+
+`TODO:` confirmar com o professor se a fila de prioridade atende ao requisito. Plano alternativo: classificar os materiais antes e inseri-los em uma fila FIFO própria.
+
+---
+
+## 5. Alternativas consideradas
+
+| Necessidade | Alternativa | Por que não foi usada |
+|-------------|-------------|-----------------------|
+| Buscar material por código | Array com `find` | Busca em O(n); o Map resolve em O(1) |
+| Fila de prioridade | Heap | Mais eficiente para muitos itens, porém mais complexo para o prazo e o volume de dados do projeto |
+| Fila de prioridade | Array ordenado com `sort` a cada consulta | Reordena tudo a cada uso, e não seria uma estrutura própria |
+| Fila de prioridade | `ORDER BY` do SQL | Tiraria a lógica do JavaScript e não cumpriria o requisito da estrutura feita do zero |
+| Fila | FIFO pura | Não considera a urgência; só serve se os materiais forem classificados antes |
+| Evitar expedição duplicada | Set de IDs | Pode duplicar a informação do status e exigir sincronização; o status e a restrição `UNIQUE` do banco já resolvem |
+| Soma de pesos | Laço ou `reduce` | Mais simples e sem custo de pilha de chamadas; a recursão foi mantida para atender ao requisito |
+
+---
+
+## 6. Complexidade (Big O)
+
+Sendo **n** o número de materiais e **v** o número de veículos:
+
+| Operação | Custo | Observação |
+|----------|-------|------------|
+| `Map.get` / `Map.set` | O(1) em média | Depende da implementação por hash |
+| Listar ou filtrar materiais | O(n) | Percurso linear |
+| Selecionar veículo compatível | O(v) | Percurso linear |
+| Fila: `enqueue` | O(n) | Inserção na posição correta, com deslocamento |
+| Fila: `dequeue` (remove o maior, via `pop`) | O(1) | Maior elemento fica no final do array |
+| Fila: `peek` / `size` / `isEmpty` | O(1) | |
+| Fila: `toArray` | O(n) | Copia os itens |
+| Construir a fila com n inserções | O(n²) no pior caso | n inserções de O(n) |
+| Histórico: adicionar registro | O(1) amortizado | `push` no array |
+| Soma recursiva de pesos | O(n) tempo e O(n) espaço | A pilha de chamadas cresce com n |
+
+---
+
+## 7. Recursão
+
+A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrendo o array por índice. O caso base é atingir o fim do array. Ela é usada no resumo (`GET /api/summary`).
+
+`TODO:` anexar o código final e a explicação da pilha de chamadas.
+
+---
+
+## 8. Testes
+
+- Testes com `console.assert` para a fila própria, rodando em silêncio quando tudo passa.
+- Casos cobertos: fila vazia, ordem de remoção, empate de pontuação e soma recursiva.
+- Testes por módulo para a compatibilidade de veículos e para a expedição.
+
+```bash
+# TODO: ajustar os comandos quando os scripts existirem
+node tests/priorityQueue.test.js
+```
+
+---
+
+## 9. Regras de negócio principais
+
+- IDs de materiais e veículos são únicos; peso, volume e capacidades são positivos.
+- Só materiais pendentes entram na fila.
+- Só veículos disponíveis, fora de manutenção e com capacidade suficiente de peso e volume podem ser escolhidos.
+- Um material não pode ser expedido duas vezes.
+- A expedição atualiza o material, o veículo e o histórico em uma única transação, com rollback em caso de falha.
+- Sem veículo compatível, o material continua pendente e o próximo é avaliado. Se nenhum for viável, o sistema informa sem alterar o banco.
+- No MVP, o veículo não volta a ficar disponível depois da expedição.
+
+---
+
+## 10. Como executar
+
+`TODO:` preencher quando a implementação estiver pronta.
+
+```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Criar o banco e carregar os dados fictícios
+#    (database/schema.sql e database/seed.sql)
+
+# 3. Configurar variáveis de ambiente
+cp .env.example .env
+
+# 4. Iniciar o servidor
+npm start
+```
+
+Não versionar credenciais: o arquivo `.env` fica no `.gitignore`.
+
+---
+
+## 11. Equipe e responsabilidades
+
+| Integrante | Módulo | Entregas principais |
+|------------|--------|---------------------|
+| `TODO: nome` | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
+| `TODO: nome` | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
+| `TODO: nome` | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
+| `TODO: nome` | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição |
+| `TODO: nome` | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
+
+Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
+
+---
+
+## 12. Fluxo de trabalho no GitHub
+
+- Cada integrante faz commits com a **própria conta**, pequenos e frequentes, com mensagens que dizem o que mudou.
+- Fluxo: issue, branch de tarefa, commits, Pull Request, revisão por um colega e merge na `main`.
+- Revisões sugeridas: 1 ↔ 2, 3 ↔ 4; o 5 revisa os contratos da API com o 3.
+- Evitar um único commit grande no final e evitar que uma pessoa suba o código de todos.
+
+---
+
+## 13. Registro de uso de IA
+
+`TODO:` o grupo deve preencher com honestidade. Se a IA não foi usada, declarar.
+
+| Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |
+|----------------|------------------|-------------------------------|
+| `TODO` | `TODO` | `TODO` |
+
+---
+
+## 14. Referência
+
+Ada Tech, *Projeto Integrador, Atividade Principal 2: Um sistema com estruturas de dados*, módulo Fundamentos de JavaScript.
