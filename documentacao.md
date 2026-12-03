@@ -46,6 +46,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 
 ## Integrante 3 · Expedição e API
 
+### 2026-12-03 · #3 · esqueleto do projeto e servidor Express
+- **O que mudou:** inicialização do `package.json` (`flowstock`), instalação do `express`, criação das pastas base com `.gitkeep`, criação de `src/shared/constants.js` (`URGENCY_POINTS`, `MATERIAL_STATUS`, `VEHICLE_STATUS`), servidor base em `src/app.js` (com `express.json()`, `express.static`, `GET /api/health`, 404 para `/api` e middleware de erro `{ error: { code, message } }`), executor sequencial `tests/run-all.js` e documentação de contratos em `docs/api.md`. Conferido que `.gitignore` já ignora `node_modules/` e `.env`.
+- **Arquivos:** `package.json`, `package-lock.json`, `src/shared/constants.js`, `src/app.js`, `tests/run-all.js`, `docs/api.md`, `documentacao.md` e `.gitkeep` em `public/`, `src/materials/`, `src/transport/`, `src/priority/`, `src/dispatch/`, `src/reports/`, `src/database/`, `src/routes/`, `src/shared/`, `database/`, `tests/`, `docs/`.
+- **Por quê:** fornecer a base mínima na `main` para todos os integrantes trabalharem em paralelo e disponibilizar os exemplos de resposta da API para o frontend.
+- **Contratos:** consolidados os contratos da issue `#2` em `src/shared/constants.js` e `docs/api.md` (sem alterar contratos combinados).
+- **Como testar:** `npm test` e `npm start` (verificando `GET http://localhost:3000/api/health`).
+- **Uso de IA:** Antigravity gerou os arquivos do esqueleto, o executor de testes e `docs/api.md` a partir das issues `#2` e `#3`, e executou a verificação local. Nada foi rejeitado nesta etapa.
+- **Pendências:** nenhuma
+
 ## Integrante 4 · PostgreSQL e SQL
 
 ## Integrante 5 · Frontend
