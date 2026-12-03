@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowStock · Prioridade de expedição</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Menu lateral: cada link troca a tela pelo hash da URL (#painel, #materiais...) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h6"/></svg>
+        </span>
+        <span class="brand__name">FlowStock</span>
+      </div>
+
+      <nav class="nav" aria-label="Telas">
+        <a class="nav__link" href="#painel" data-view-link="painel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+          Painel
+        </a>
+        <a class="nav__link" href="#materiais" data-view-link="materiais">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+          Materiais
+        </a>
+        <a class="nav__link" href="#veiculos" data-view-link="veiculos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+          Veículos
+        </a>
+        <a class="nav__link" href="#historico" data-view-link="historico">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          Histórico
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <span class="sidebar__label">Data de referência</span>
+        <strong id="reference-date">–</strong>
+        <!-- Aparece só quando a página usa o JSON simulado (mockApi.js) -->
+        <span id="mock-badge" class="tag tag--warning" hidden>Dados simulados</span>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- Aviso geral: API fora do ar -->
+      <div id="api-alert" class="alert alert--error" role="alert" hidden></div>
+
+      <!-- ===================== PAINEL (RF06, RF08, RF11) ===================== -->
+      <section id="view-painel" class="view" data-view="painel" aria-labelledby="painel-title">
+        <header class="page-header">
+          <h1 id="painel-title">Prioridade de expedição</h1>
+          <p>Pontuação P = U + 3 × T (urgência + 3 × dias de espera)</p>
+        </header>
+
+        <!-- Resultado da última expedição -->
+        <div id="dispatch-result" aria-live="polite"></div>
+
+        <!-- Resumo (GET /api/summary) -->
+        <div id="summary" class="block">
+          <div class="state" data-state></div>
+          <dl class="stats" data-content>
+            <div class="stat">
+              <span class="stat__icon stat__icon--orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/></svg>
+              </span>
+              <div><dt>Pendentes</dt><dd id="stat-pending">–</dd></div>
+            </div>
+            <div class="stat">
+              <span class="stat__icon stat__icon--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>
+              </span>
+              <div><dt>Expedidos</dt><dd id="stat-dispatched">–</dd></div>
+            </div>
+            <div class="stat">
+              <span class="stat__icon stat__icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/></svg>
+              </span>
+              <div><dt>Veículos disponíveis</dt><dd id="stat-vehicles">–</dd></div>
+            </div>
+            <div class="stat">
+              <span class="stat__icon stat__icon--purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14M7 8l-3 6h6l-3-6Zm10 0-3 6h6l-3-6Z"/></svg>
+              </span>
+              <div><dt>Peso pendente</dt><dd id="stat-weight">–</dd></div>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Ranking (GET /api/priority) e botão de expedir (POST /api/dispatch) -->
+        <div id="priority" class="dashboard-grid block">
+          <article class="card card--next" aria-labelledby="next-title">
+            <div class="card__top">
+              <span class="eyebrow" id="next-title">Próximo a expedir</span>
+              <span class="tag tag--info">peek()</span>
+            </div>
+            <div class="state" data-state></div>
+            <div id="next-material" data-content></div>
+            <button id="dispatch-button" class="button button--primary button--block" type="button">
+              Expedir agora
+            </button>
+          </article>
+
+          <article class="card" aria-labelledby="ranking-title">
+            <div class="card__top">
+              <h2 id="ranking-title">Ranking dos pendentes</h2>
+              <span class="tag tag--orange">Fila de prioridade (feita do zero)</span>
+            </div>
+            <div class="state" data-state></div>
+            <div class="table-wrapper" data-content>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">Material</th>
+                    <th scope="col">Urgência</th>
+                    <th scope="col" class="num">Dias</th>
+                    <th scope="col" class="num">Pontos</th>
+                  </tr>
+                </thead>
+                <tbody id="priority-body"></tbody>
+              </table>
+            </div>
+            <p class="footnote">Empate: vence o mais antigo, depois o menor código · peso pendente somado por recursão</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== MATERIAIS (RF02) ===================== -->
+      <section id="view-materiais" class="view" data-view="materiais" aria-labelledby="materiais-title" hidden>
+        <header class="page-header">
+          <h1 id="materiais-title">Materiais</h1>
+          <p id="materials-subtitle">&nbsp;</p>
+        </header>
+
+        <div class="toolbar">
+          <form id="search-form" class="search" role="search" novalidate>
+            <label for="search-input">Buscar por código</label>
+            <div class="search__row">
+              <input id="search-input" name="id" type="search" placeholder="Ex.: MAT-003"
+                     autocomplete="off" spellcheck="false">
+              <button class="button button--primary" type="submit">Buscar</button>
+            </div>
+          </form>
+
+          <div class="filters" role="group" aria-label="Filtrar por situação">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+            <button class="chip" type="button" data-filter="dispatched" aria-pressed="false">Expedidos</button>
+          </div>
+        </div>
+
+        <!-- Resultado da busca por código (GET /api/materials?id=) -->
+        <div id="search-result" aria-live="polite"></div>
+
+        <div id="materials" class="card block">
+          <div class="state" data-state></div>
+          <div class="table-wrapper" data-content>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Material</th>
+                  <th scope="col">Chegada</th>
+                  <th scope="col">Urgência</th>
+                  <th scope="col" class="num">Peso</th>
+                  <th scope="col" class="num">Volume</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="materials-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VEÍCULOS (RF03) ===================== -->
+      <section id="view-veiculos" class="view" data-view="veiculos" aria-labelledby="veiculos-title" hidden>
+        <header class="page-header">
+          <h1 id="veiculos-title">Veículos</h1>
+          <p id="vehicles-subtitle">&nbsp;</p>
+        </header>
+
+        <div id="vehicles" class="block">
+          <div class="state" data-state></div>
+          <div id="vehicles-grid" class="vehicle-grid" data-content></div>
+        </div>
+
+        <div class="card block">
+          <h2>Regra de compatibilidade</h2>
+          <p class="muted">Disponível, fora de manutenção e com peso e volume máximos maiores ou iguais aos do material.
+            Vence o primeiro compatível por código. A escolha é feita pela API na hora da expedição.</p>
+        </div>
+      </section>
+
+      <!-- ===================== HISTÓRICO (RF10) ===================== -->
+      <section id="view-historico" class="view" data-view="historico" aria-labelledby="historico-title" hidden>
+        <header class="page-header">
+          <h1 id="historico-title">Histórico de expedições</h1>
+          <p>Salvo no banco: continua aqui depois de reiniciar o sistema</p>
+        </header>
+
+        <div id="history" class="card block">
+          <div class="state" data-state></div>
+          <div class="table-wrapper" data-content>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Nº</th>
+                  <th scope="col">Data e hora</th>
+                  <th scope="col">Material</th>
+                  <th scope="col">Peso e volume</th>
+                  <th scope="col">Veículo</th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-columns block">
+          <div class="card">
+            <h2>Mensagens da expedição</h2>
+            <ul class="legend">
+              <li class="message message--success"><strong>Sucesso:</strong> material expedido, veículo marcado como ocupado e registro salvo.</li>
+              <li class="message message--warning"><strong>Sem veículo compatível:</strong> o material continua pendente e o próximo da fila é avaliado.</li>
+              <li class="message message--error"><strong>Nenhum viável:</strong> nada foi expedido e o banco não foi alterado.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Como a expedição é salva</h2>
+            <ol class="steps">
+              <li>Marca o material como <strong>expedido</strong></li>
+              <li>Marca o veículo como <strong>ocupado</strong></li>
+              <li>Grava o registro no histórico</li>
+            </ol>
+            <p class="muted small">Tudo numa única transação: se um passo falhar, nada é salvo (rollback).
+              Um material nunca é expedido duas vezes.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TEMPORÁRIO (#17): JSON simulado. Sai na #18, junto com a constante USE_MOCK do app.js. -->
+  <script src="mockApi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

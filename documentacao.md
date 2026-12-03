@@ -94,3 +94,11 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Pendências:** função no repositório para conferir email e senha (junto com a #14); rota `POST /api/login` e tela de login ficam com quem cuida da API e do front.
 
 ## Integrante 5 · Frontend
+### 2026-12-03 · #17 · página com JSON simulado
+- **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
+- **Arquivos:** `public/index.html`, `public/styles.css`, `public/app.js`, `public/mockApi.js`.
+- **Por quê:** entregar a interface antes da API da #3, usando os formatos e os dados combinados na #2.
+- **Contratos:** nenhum alterado. Segue as rotas, os campos e o formato de erro `{ error: { code, message } }` da #2. A busca `?id=` aceita objeto ou lista com um item, porque a #2 não fixa o formato. Mensagens próprias para `MATERIAL_NOT_PENDING` e `VEHICLE_NOT_ELIGIBLE`.
+- **Como testar:** abrir `public/index.html` direto no navegador (usa o JSON simulado) ou, com o servidor rodando, `http://localhost:3000/?mock`. Expedir 4 vezes: MAT-001 no VEI-001, MAT-002 no VEI-002, MAT-003 no VEI-005 e, na quarta, "Nenhum viável", como na #2. `?mock=offline` mostra o aviso de API fora do ar. Testado também com um servidor Express provisório (fora do repositório) que usa `buildQueue` e `calculateTotalWeight` do Integrante 2: mesma sequência e peso pendente de 18.480 kg.
+- **Uso de IA:** Claude escreveu o código a partir do mockup e da #2 e o testou no navegador (Chromium headless), em computador e celular. Foi rejeitado mostrar o "veículo compatível" e o painel de compatibilidade do mockup, porque a API não devolve esses dados e calcular no navegador duplicaria a regra do Integrante 1. A tela de login do mockup ficou de fora: autenticação está fora do escopo no README.
+- **Pendências:** na #18, apagar `public/mockApi.js`, a linha que o carrega no `index.html` e a constante `USE_MOCK` do `app.js`.
