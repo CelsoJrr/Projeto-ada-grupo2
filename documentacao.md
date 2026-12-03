@@ -35,6 +35,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Codex implementou a fila e verificou a ordem de remoção, os empates e a cópia do array.
 - **Pendências:** confirmação do professor sobre a estrutura prevista na #2.
 
+### 2026-12-03 · #10 · montagem da fila e soma recursiva
+- **O que mudou:** `buildQueue` enfileira materiais pendentes com o detalhamento da pontuação. `calculateTotalWeight` soma recursivamente o peso dos pendentes.
+- **Arquivos:** `src/priority/priorityService.js`, `src/priority/totalWeight.js`, `tests/priorityService.test.js`, `tests/totalWeight.test.js`, `tests/fixtures/priorityMaterials.js`.
+- **Por quê:** fornecer à expedição a fila pronta e ao resumo o peso total dos materiais pendentes.
+- **Contratos:** itens da fila usam `{ material, urgencyPoints, waitingDays, score }`, conforme a #10.
+- **Como testar:** `node tests/priorityService.test.js` e `node tests/totalWeight.test.js`. Os dados da #2 geram o ranking previsto e a soma de 18.480 kg.
+- **Uso de IA:** Codex implementou o serviço e a recursão e verificou os resultados com os dados simulados da #2.
+- **Pendências:** integração com a API após a #3.
+
 ## Integrante 3 · Expedição e API
 
 ## Integrante 4 · PostgreSQL e SQL
