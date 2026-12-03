@@ -75,4 +75,13 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude ajudou a modelar as tabelas, fez o DER e gerou os dados extras com valores realistas de peso e volume. Conferi os dados da #2 e rodei os scripts no meu PostgreSQL.
 - **Pendências:** nenhuma.
 
+### 2026-12-03 · #30 · tabela users e usuários de teste do login
+- **O que mudou:** criação da tabela users para a tela de login do mockup, com dois usuários de teste fictícios. A senha é guardada só como hash, com a extensão pgcrypto do próprio PostgreSQL.
+- **Arquivos:** `database/schema.sql`, `database/seed.sql`, `docs/der.md`
+- **Por quê:** o mockup tem tela de login com email e senha, mas o banco ainda não tinha usuários.
+- **Contratos:** perfis `operadora` e `admin` garantidos por CHECK; email único. Usuários de teste: admin@flowstock.com.br (senha admin) e carla.lima@flowstock.com.br (senha 123456). Para conferir a senha: `WHERE email = $1 AND password_hash = crypt($2, password_hash)`.
+- **Como testar:** no pgAdmin, rodar schema.sql e seed.sql. `SELECT name, role FROM users WHERE email = 'admin@flowstock.com.br' AND password_hash = crypt('admin', password_hash);` retorna o Administrador; com senha errada, não retorna nada.
+- **Uso de IA:** Claude sugeriu guardar a senha com hash usando pgcrypto (sem dependência nova), escreveu a tabela e os usuários de teste e atualizou o DER. Testei o login dos dois usuários no PostgreSQL.
+- **Pendências:** função no repositório para conferir email e senha (junto com a #14); rota `POST /api/login` e tela de login ficam com quem cuida da API e do front.
+
 ## Integrante 5 · Frontend
