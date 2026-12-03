@@ -84,6 +84,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude ajudou a modelar as tabelas, fez o DER e gerou os dados extras com valores realistas de peso e volume. Conferi os dados da #2 e rodei os scripts no meu PostgreSQL.
 - **Pendências:** nenhuma.
 
+### 2026-12-03 · #14 · conexão com o banco e catalogRepository
+- **O que mudou:** conexão com o PostgreSQL (`pool.js`) configurada pelo `.env`, e o `catalogRepository` com `listMaterials()`, `getMaterial(id)` e `listVehicles()`. Também o `setup.js`, que cria as tabelas e carrega o seed sem precisar do pgAdmin, e a seção "Como executar" do README.
+- **Arquivos:** `package.json`, `package-lock.json`, `.env.example`, `src/database/pool.js`, `src/database/catalogRepository.js`, `src/database/setup.js`, `tests/catalogRepository.test.js`, `README.md`
+- **Por quê:** os serviços precisam ler materiais e veículos do banco no mesmo formato dos mocks, para trocar o mock pelo banco sem mudar mais nada.
+- **Contratos:** devolve Material e Veículo da #2 em camelCase. NUMERIC vira Number (o pg devolve texto) e a data vem como 'YYYY-MM-DD' com `to_char`, sem problema de fuso horário. `getMaterial` de ID inexistente devolve `null`. Consultas parametrizadas ($1) e `ORDER BY id`.
+- **Como testar:** configurar o `.env`, rodar `node src/database/setup.js` e depois `npm test`. Sem `.env`, o teste do banco é pulado e os outros rodam normalmente.
+- **Uso de IA:** Claude escreveu a conexão, o repositório, o setup e os testes, e rodou tudo num PostgreSQL de teste. O teste do banco é pulado sem `.env`, para o `npm test` de quem não tem o PostgreSQL não quebrar.
+- **Pendências:** nenhuma. Novas dependências: `pg` e `dotenv` (avisado no grupo).
+
 ### 2026-12-03 · #30 · tabela users e usuários de teste do login
 - **O que mudou:** criação da tabela users para a tela de login do mockup, com dois usuários de teste fictícios. A senha é guardada só como hash, com a extensão pgcrypto do próprio PostgreSQL.
 - **Arquivos:** `database/schema.sql`, `database/seed.sql`, `docs/der.md`
