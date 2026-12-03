@@ -1,4 +1,3 @@
-require('./fixtures/catalogConstants');
 const { isValidVehicle } = require('../src/transport/transportService');
 const { listVehicles } = require('../src/transport/mockVehicles');
 

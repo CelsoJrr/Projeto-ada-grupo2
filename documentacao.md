@@ -24,6 +24,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude Code escreveu o código e os testes e os executou. Foi descartado criar `src/shared/constants.js` nesta tarefa, por ser da área do Integrante 3.
 - **Pendências:** a #3 precisa entregar `src/shared/constants.js` antes do merge; depois, apagar `tests/fixtures/catalogConstants.js` e a linha que o carrega nos dois testes.
 
+### 2026-12-03 · #5 · índice de materiais com Map
+- **O que mudou:** `createMaterialService(repository)`, que devolve `{ load, listMaterials, getMaterial }`. O `load()` busca os materiais no repositório, valida cada um e reconstrói o `Map` (chave = `id`). Ele devolve `{ total, rejected: [{ id, reason }] }`, com `reason` igual a `INVALID_MATERIAL` ou `DUPLICATE_ID`. Com ID repetido, o primeiro fica no índice. O índice só é trocado no fim, então uma falha do repositório mantém o anterior. `listMaterials` e `getMaterial` são síncronas e devolvem cópias. Também foi apagado o `tests/fixtures/catalogConstants.js`, que não é mais necessário desde a #3.
+- **Arquivos:** `src/materials/materialService.js`, `tests/materialService.test.js`, `tests/transportService.test.js` (só a linha do fixture), `tests/fixtures/catalogConstants.js` (apagado).
+- **Por quê:** buscar material por código em O(1) com `Map.get`, em vez de percorrer um array com `find`. O banco continua sendo a fonte da verdade, por isso o `load()` pode ser chamado de novo depois de cada expedição.
+- **Contratos:** segue a #2 e a #5 (`getMaterial` e `listMaterials` síncronas depois de `await load()`). O formato dos rejeitados não estava fechado na #2 e foi definido aqui.
+- **Como testar:** `npm test` ou `node tests/materialService.test.js`.
+- **Uso de IA:** Claude Code escreveu o serviço e os testes e os executou (Node 24; não testado no Node 18). Foi rejeitado ler o `Map` direto nas rotas: as funções devolvem cópias para ninguém alterar o índice sem querer.
+- **Pendências:** nenhuma
+
 ## Integrante 2 · Priorização e fila
 
 ### 2026-12-03 · #8 · cálculo de prioridade
