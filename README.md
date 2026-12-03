@@ -1,6 +1,8 @@
 <h1 align="center">
-  <img src="docs/logo.svg" alt="Logo do FlowStock" width="44" align="center">
-  FlowStock
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-titulo-escuro.svg">
+    <img src="docs/logo-titulo-claro.svg" alt="FlowStock" height="56">
+  </picture>
 </h1>
 
 Sistema de priorização logística e simulação de expedição de materiais industriais.
