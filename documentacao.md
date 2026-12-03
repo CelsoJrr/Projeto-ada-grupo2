@@ -17,6 +17,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 
 ## Integrante 2 · Priorização e fila
 
+### 2026-12-03 · #8 · cálculo de prioridade
+- **O que mudou:** cálculo dos dias de espera e da pontuação, com desempate por data de chegada e ID.
+- **Arquivos:** `src/priority/priorityCalculator.js`, `tests/priorityCalculator.test.js`, `tests/fixtures/priorityCalculator.js`.
+- **Por quê:** calcular a pontuação dos materiais e fornecer a ordem usada pela fila.
+- **Contratos:** proposta da #2, com o comparador retornando valor negativo quando o primeiro item deve sair antes.
+- **Como testar:** `node tests/priorityCalculator.test.js`.
+- **Uso de IA:** Codex implementou e verificou o cálculo e os testes. A constante compartilhada em produção segue a localização prevista na #3.
+- **Pendências:** revisar a decisão da #2 e retirar a simulação dos testes quando o módulo compartilhado da #3 entrar na `main`.
+
 ## Integrante 3 · Expedição e API
 
 ## Integrante 4 · PostgreSQL e SQL
