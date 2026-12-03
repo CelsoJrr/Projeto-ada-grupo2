@@ -84,6 +84,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude ajudou a modelar as tabelas, fez o DER e gerou os dados extras com valores realistas de peso e volume. Conferi os dados da #2 e rodei os scripts no meu PostgreSQL.
 - **Pendências:** nenhuma.
 
+### 2026-12-03 · #14 · conexão com o banco e catalogRepository
+- **O que mudou:** conexão com o PostgreSQL (`pool.js`) configurada pelo `.env`, e o `catalogRepository` com `listMaterials()`, `getMaterial(id)` e `listVehicles()`. Também o `setup.js`, que cria as tabelas e carrega o seed sem precisar do pgAdmin, e a seção "Como executar" do README.
+- **Arquivos:** `package.json`, `package-lock.json`, `.env.example`, `src/database/pool.js`, `src/database/catalogRepository.js`, `src/database/setup.js`, `tests/catalogRepository.test.js`, `README.md`
+- **Por quê:** os serviços precisam ler materiais e veículos do banco no mesmo formato dos mocks, para trocar o mock pelo banco sem mudar mais nada.
+- **Contratos:** devolve Material e Veículo da #2 em camelCase. NUMERIC vira Number (o pg devolve texto) e a data vem como 'YYYY-MM-DD' com `to_char`, sem problema de fuso horário. `getMaterial` de ID inexistente devolve `null`. Consultas parametrizadas ($1) e `ORDER BY id`.
+- **Como testar:** configurar o `.env`, rodar `node src/database/setup.js` e depois `npm test`. Sem `.env`, o teste do banco é pulado e os outros rodam normalmente.
+- **Uso de IA:** Claude escreveu a conexão, o repositório, o setup e os testes, e rodou tudo num PostgreSQL de teste. O teste do banco é pulado sem `.env`, para o `npm test` de quem não tem o PostgreSQL não quebrar.
+- **Pendências:** nenhuma. Novas dependências: `pg` e `dotenv` (avisado no grupo).
+
 ### 2026-12-03 · #30 · tabela users e usuários de teste do login
 - **O que mudou:** criação da tabela users para a tela de login do mockup, com dois usuários de teste fictícios. A senha é guardada só como hash, com a extensão pgcrypto do próprio PostgreSQL.
 - **Arquivos:** `database/schema.sql`, `database/seed.sql`, `docs/der.md`
@@ -92,6 +101,24 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Como testar:** no pgAdmin, rodar schema.sql e seed.sql. `SELECT name, role FROM users WHERE email = 'admin@flowstock.com.br' AND password_hash = crypt('admin', password_hash);` retorna o Administrador; com senha errada, não retorna nada.
 - **Uso de IA:** Claude sugeriu guardar a senha com hash usando pgcrypto (sem dependência nova), escreveu a tabela e os usuários de teste e atualizou o DER. Testei o login dos dois usuários no PostgreSQL.
 - **Pendências:** função no repositório para conferir email e senha (junto com a #14); rota `POST /api/login` e tela de login ficam com quem cuida da API e do front.
+
+### 2026-12-03 · #15 · dispatchRepository: histórico e transação de expedição
+- **O que mudou:** `dispatchRepository` com `listDispatches()` (histórico com o nome do material, mais recente primeiro) e `saveDispatch(materialId, vehicleId)`, que expede em uma única transação: muda o material para `dispatched`, o veículo para `busy` e grava o histórico, ou não muda nada.
+- **Arquivos:** `src/database/dispatchRepository.js`, `tests/dispatchRepository.test.js`
+- **Por quê:** a expedição precisa ficar salva no banco (RF09, RF10) e nunca pode ficar pela metade, por exemplo o material expedido sem veículo (RN08-10).
+- **Contratos:** os da #2. `listDispatches()` devolve `[{ id, materialId, materialName, vehicleId, dispatchedAt }]` e `saveDispatch` devolve `{ id, materialId, vehicleId, dispatchedAt }`, com a data em texto ISO (`2026-11-28T10:00:00.000Z`). Se o material não estiver pendente ou o veículo não estiver disponível (ou o ID não existir), lança erro com `code: 'NOT_ELIGIBLE'` e desfaz tudo (ROLLBACK).
+- **Como testar:** configurar o `.env` e rodar `npm test`. O teste recarrega o seed e confere a expedição válida, material já expedido, veículo ocupado com rollback e os dados continuando no banco num processo novo. Sem `.env`, é pulado.
+- **Uso de IA:** Claude escreveu o repositório e os testes e rodou tudo num PostgreSQL de teste. Também conferiu que o teste falha quando o ROLLBACK é tirado, para ter certeza de que ele testa a transação de verdade.
+- **Pendências:** nenhuma. Depende do PR da #14 (`pool.js` e `setup.js`).
+
+### 2026-12-03 · #20 · seção do banco de dados no README
+- **O que mudou:** criação do `docs/banco-de-dados.md`, que explica a parte do banco (modelo relacional, transação com rollback, como instalar e rodar, testes, alternativas, uso de IA e perguntas da defesa). No README entram só o nome na tabela da equipe, um título com o link para esse arquivo e uma linha no registro de uso de IA.
+- **Arquivos:** `docs/banco-de-dados.md`, `README.md`
+- **Por quê:** a #20 pede que cada integrante documente o próprio módulo. Ficou num arquivo separado para o README não crescer demais.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub, clicar no link da seção "Banco de dados (Integrante 4)" e conferir que o arquivo abre.
+- **Uso de IA:** Claude escreveu o texto a partir do código e das issues #13, #14, #15 e #30.
+- **Pendências:** nenhuma.
 
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado

@@ -198,23 +198,33 @@ node tests/priorityQueue.test.js
 
 ## 10. Como executar
 
-`TODO:` preencher quando a implementação estiver pronta.
+Precisa do **Node.js 18+** e do **PostgreSQL** instalados.
 
 ```bash
-# 1. Instalar dependências
+# 1. Instalar as dependências
 npm install
 
-# 2. Criar o banco e carregar os dados fictícios
-#    (database/schema.sql e database/seed.sql)
-
-# 3. Configurar variáveis de ambiente
+# 2. Configurar as variáveis de ambiente
 cp .env.example .env
+#    Abra o .env e coloque a senha do seu PostgreSQL em PGPASSWORD
 
-# 4. Iniciar o servidor
+# 3. Criar o banco (uma vez só), pelo pgAdmin ou pelo terminal
+psql -U postgres -c "CREATE DATABASE flowstock"
+
+# 4. Criar as tabelas e carregar os dados fictícios
+node src/database/setup.js          # dados da issue #2 (6 materiais e 5 veículos)
+node src/database/setup.js --demo   # opcional: mais dados para a apresentação
+
+# 5. Rodar os testes e iniciar o servidor
+npm test
 npm start
 ```
 
-Não versionar credenciais: o arquivo `.env` fica no `.gitignore`.
+Sem o terminal, dá para fazer os passos 3 e 4 no pgAdmin: crie o banco `flowstock`, abra o Query Tool e rode `database/schema.sql` e depois `database/seed.sql`.
+
+Os testes que usam o banco (`tests/catalogRepository.test.js`) são pulados quando não existe `.env`, para não quebrar o `npm test` de quem ainda não configurou o PostgreSQL.
+
+Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.example`, sem senha real, vai para o Git.
 
 ---
 
@@ -225,10 +235,14 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`.
 | `TODO: nome` | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
 | `TODO: nome` | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
 | `TODO: nome` | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
-| `TODO: nome` | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição |
+| Isadora Militão Neves | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição |
 | `TODO: nome` | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
+
+### Banco de dados (Integrante 4)
+
+Modelo relacional, transação com rollback e como instalar e rodar o banco: [docs/banco-de-dados.md](docs/banco-de-dados.md)
 
 ---
 
@@ -247,6 +261,7 @@ Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Reques
 
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
+| Banco de dados (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
 | `TODO` | `TODO` | `TODO` |
 
 ---
