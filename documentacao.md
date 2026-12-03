@@ -102,4 +102,13 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude sugeriu guardar a senha com hash usando pgcrypto (sem dependência nova), escreveu a tabela e os usuários de teste e atualizou o DER. Testei o login dos dois usuários no PostgreSQL.
 - **Pendências:** função no repositório para conferir email e senha (junto com a #14); rota `POST /api/login` e tela de login ficam com quem cuida da API e do front.
 
+### 2026-12-03 · #15 · dispatchRepository: histórico e transação de expedição
+- **O que mudou:** `dispatchRepository` com `listDispatches()` (histórico com o nome do material, mais recente primeiro) e `saveDispatch(materialId, vehicleId)`, que expede em uma única transação: muda o material para `dispatched`, o veículo para `busy` e grava o histórico, ou não muda nada.
+- **Arquivos:** `src/database/dispatchRepository.js`, `tests/dispatchRepository.test.js`
+- **Por quê:** a expedição precisa ficar salva no banco (RF09, RF10) e nunca pode ficar pela metade, por exemplo o material expedido sem veículo (RN08-10).
+- **Contratos:** os da #2. `listDispatches()` devolve `[{ id, materialId, materialName, vehicleId, dispatchedAt }]` e `saveDispatch` devolve `{ id, materialId, vehicleId, dispatchedAt }`, com a data em texto ISO (`2026-11-28T10:00:00.000Z`). Se o material não estiver pendente ou o veículo não estiver disponível (ou o ID não existir), lança erro com `code: 'NOT_ELIGIBLE'` e desfaz tudo (ROLLBACK).
+- **Como testar:** configurar o `.env` e rodar `npm test`. O teste recarrega o seed e confere a expedição válida, material já expedido, veículo ocupado com rollback e os dados continuando no banco num processo novo. Sem `.env`, é pulado.
+- **Uso de IA:** Claude escreveu o repositório e os testes e rodou tudo num PostgreSQL de teste. Também conferiu que o teste falha quando o ROLLBACK é tirado, para ter certeza de que ele testa a transação de verdade.
+- **Pendências:** nenhuma. Depende do PR da #14 (`pool.js` e `setup.js`).
+
 ## Integrante 5 · Frontend
