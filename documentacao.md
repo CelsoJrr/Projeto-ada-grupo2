@@ -57,4 +57,13 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 
 ## Integrante 4 · PostgreSQL e SQL
 
+### 2026-12-03 · #13 · schema e dados fictícios
+- **O que mudou:** criação das tabelas materials, vehicles e dispatches, do DER e dos dados fictícios. O seed.sql carrega os dados compartilhados da #2; o seed-demo.sql, opcional, acrescenta dados para a apresentação.
+- **Arquivos:** `database/schema.sql`, `database/seed.sql`, `database/seed-demo.sql`, `docs/der.md`
+- **Por quê:** o banco precisa ser reproduzível e ter os mesmos registros dos mocks e do JSON simulado.
+- **Contratos:** seed.sql igual à #2 (6 materiais, 5 veículos, MAT-006 expedido no VEI-004 em 2026-11-28T10:00:00Z). Urgência baixa/media/alta/urgente e estados pending/dispatched e available/busy/maintenance garantidos por CHECK.
+- **Como testar:** no pgAdmin, criar o banco flowstock e rodar schema.sql e seed.sql. `SELECT count(*) FROM materials;` retorna 6. Com o seed-demo.sql, retorna 50.
+- **Uso de IA:** Claude ajudou a modelar as tabelas, fez o DER e gerou os dados extras com valores realistas de peso e volume. Conferi os dados da #2 e rodei os scripts no meu PostgreSQL.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
