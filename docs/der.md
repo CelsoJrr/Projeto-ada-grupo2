@@ -26,7 +26,16 @@ erDiagram
         varchar vehicle_id FK
         timestamptz dispatched_at "default now()"
     }
+    USERS {
+        serial id PK
+        varchar name
+        varchar email "UNIQUE"
+        text password_hash "crypt + bcrypt (pgcrypto)"
+        varchar role "operadora | admin"
+    }
 ```
 
 - Um material é expedido no máximo uma vez (`material_id` é `UNIQUE`).
 - Um veículo pode aparecer em várias expedições ao longo do histórico.
+- `USERS` fica separada: serve só para o login e não se liga às outras tabelas.
+- A senha nunca é guardada em texto puro, só o hash (`password_hash`).
