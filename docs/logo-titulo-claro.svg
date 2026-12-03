@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 56" width="236" height="56" role="img" aria-label="FlowStock">
+  <rect x="0" y="4" width="48" height="48" rx="12" fill="#2156d9"/>
+  <g transform="translate(9.6 13.6) scale(1.2)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 6h14M5 12h10M5 18h6"/>
+  </g>
+  <text x="62" y="28" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#1f2328">FlowStock</text>
+</svg>
