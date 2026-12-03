@@ -4,9 +4,13 @@
 -- (e, se quiser mais dados para a apresentação, o seed-demo.sql).
 -- Rodar de novo apaga e recria as tabelas (útil para voltar ao estado inicial).
 
+-- pgcrypto vem junto com o PostgreSQL; usamos para guardar a senha com hash
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 DROP TABLE IF EXISTS dispatches;
 DROP TABLE IF EXISTS materials;
 DROP TABLE IF EXISTS vehicles;
+DROP TABLE IF EXISTS users;
 
 -- Materiais aguardando ou já expedidos
 CREATE TABLE materials (
@@ -37,6 +41,18 @@ CREATE TABLE dispatches (
   material_id   VARCHAR(20) NOT NULL UNIQUE REFERENCES materials(id),
   vehicle_id    VARCHAR(20) NOT NULL REFERENCES vehicles(id),
   dispatched_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Usuários da tela de login (issue #30)
+-- A senha nunca fica em texto puro: password_hash guarda crypt(senha, gen_salt('bf')).
+-- Para conferir: WHERE email = $1 AND password_hash = crypt($2, password_hash)
+CREATE TABLE users (
+  id            SERIAL       PRIMARY KEY,
+  name          VARCHAR(100) NOT NULL,
+  email         VARCHAR(150) NOT NULL UNIQUE,
+  password_hash TEXT         NOT NULL,
+  role          VARCHAR(12)  NOT NULL DEFAULT 'operadora'
+                CHECK (role IN ('operadora', 'admin'))
 );
 
 -- Acelera a busca dos pendentes, consulta mais usada pela priorização
