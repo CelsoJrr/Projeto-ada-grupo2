@@ -120,6 +120,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu o texto a partir do código e das issues #13, #14, #15 e #30.
 - **Pendências:** nenhuma.
 
+### 2026-12-03 · #20 · logo no README e testes do banco em silêncio
+- **O que mudou:** o logo do front (o mesmo do menu lateral) virou o arquivo `docs/logo.svg` e aparece no topo do README. Os testes do banco não mostram mais a mensagem "pulado" quando não existe `.env`.
+- **Arquivos:** `docs/logo.svg`, `README.md`, `tests/catalogRepository.test.js`, `tests/dispatchRepository.test.js`
+- **Por quê:** o enunciado pede testes que rodam em silêncio, e o README fica com a identidade visual do sistema.
+- **Contratos:** nenhum.
+- **Como testar:** `npm test` sem `.env` e com `.env`: nos dois casos não aparece nenhuma mensagem. Abrir o README no GitHub e ver o logo no topo.
+- **Uso de IA:** Claude copiou o desenho do logo do `public/index.html` e das cores do `public/styles.css` e ajustou os testes. Testado com e sem banco.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
