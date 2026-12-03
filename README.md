@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/logo.svg" alt="Logo do FlowStock" width="72"></p>
-
-# FlowStock
+<h1 align="center">
+  <img src="docs/logo-titulo.svg" alt="FlowStock" height="56">
+</h1>
 
 Sistema de priorização logística e simulação de expedição de materiais industriais.
 

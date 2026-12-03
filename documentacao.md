@@ -121,8 +121,8 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Pendências:** nenhuma.
 
 ### 2026-12-03 · #20 · logo no README e testes do banco em silêncio
-- **O que mudou:** o logo do front (o mesmo do menu lateral) virou o arquivo `docs/logo.svg` e aparece no topo do README. Os testes do banco não mostram mais a mensagem "pulado" quando não existe `.env`.
-- **Arquivos:** `docs/logo.svg`, `README.md`, `tests/catalogRepository.test.js`, `tests/dispatchRepository.test.js`
+- **O que mudou:** o logo do front (o mesmo do menu lateral), com o nome FlowStock ao lado e alinhado, virou o arquivo `docs/logo-titulo.svg` e aparece centralizado no topo do README. O nome fica azul para ser lido no tema claro e no escuro do GitHub. Os testes do banco não mostram mais a mensagem "pulado" quando não existe `.env`.
+- **Arquivos:** `docs/logo-titulo.svg`, `README.md`, `tests/catalogRepository.test.js`, `tests/dispatchRepository.test.js`
 - **Por quê:** o enunciado pede testes que rodam em silêncio, e o README fica com a identidade visual do sistema.
 - **Contratos:** nenhum.
 - **Como testar:** `npm test` sem `.env` e com `.env`: nos dois casos não aparece nenhuma mensagem. Abrir o README no GitHub e ver o logo no topo.
