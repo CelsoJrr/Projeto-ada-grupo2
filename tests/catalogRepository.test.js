@@ -2,8 +2,7 @@
 // Sem .env (PGDATABASE vazio), o teste é pulado para não quebrar o npm test de quem não tem o banco.
 require('dotenv').config({ quiet: true });
 if (!process.env.PGDATABASE) {
-  console.log('catalogRepository.test.js pulado: configure o .env para testar com o banco');
-  process.exit(0);
+  process.exit(0); // sai em silêncio, como os outros testes
 }
 
 const pool = require('../src/database/pool');
