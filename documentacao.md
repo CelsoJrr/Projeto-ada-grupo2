@@ -111,4 +111,13 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu o repositório e os testes e rodou tudo num PostgreSQL de teste. Também conferiu que o teste falha quando o ROLLBACK é tirado, para ter certeza de que ele testa a transação de verdade.
 - **Pendências:** nenhuma. Depende do PR da #14 (`pool.js` e `setup.js`).
 
+### 2026-12-03 · #20 · seção do banco de dados no README
+- **O que mudou:** criação do `docs/banco-de-dados.md`, que explica a parte do banco (modelo relacional, transação com rollback, como instalar e rodar, testes, alternativas, uso de IA e perguntas da defesa). No README entram só o nome na tabela da equipe, um título com o link para esse arquivo e uma linha no registro de uso de IA.
+- **Arquivos:** `docs/banco-de-dados.md`, `README.md`
+- **Por quê:** a #20 pede que cada integrante documente o próprio módulo. Ficou num arquivo separado para o README não crescer demais.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub, clicar no link da seção "Banco de dados (Integrante 4)" e conferir que o arquivo abre.
+- **Uso de IA:** Claude escreveu o texto a partir do código e das issues #13, #14, #15 e #30.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
