@@ -198,23 +198,33 @@ node tests/priorityQueue.test.js
 
 ## 10. Como executar
 
-`TODO:` preencher quando a implementação estiver pronta.
+Precisa do **Node.js 18+** e do **PostgreSQL** instalados.
 
 ```bash
-# 1. Instalar dependências
+# 1. Instalar as dependências
 npm install
 
-# 2. Criar o banco e carregar os dados fictícios
-#    (database/schema.sql e database/seed.sql)
-
-# 3. Configurar variáveis de ambiente
+# 2. Configurar as variáveis de ambiente
 cp .env.example .env
+#    Abra o .env e coloque a senha do seu PostgreSQL em PGPASSWORD
 
-# 4. Iniciar o servidor
+# 3. Criar o banco (uma vez só), pelo pgAdmin ou pelo terminal
+psql -U postgres -c "CREATE DATABASE flowstock"
+
+# 4. Criar as tabelas e carregar os dados fictícios
+node src/database/setup.js          # dados da issue #2 (6 materiais e 5 veículos)
+node src/database/setup.js --demo   # opcional: mais dados para a apresentação
+
+# 5. Rodar os testes e iniciar o servidor
+npm test
 npm start
 ```
 
-Não versionar credenciais: o arquivo `.env` fica no `.gitignore`.
+Sem o terminal, dá para fazer os passos 3 e 4 no pgAdmin: crie o banco `flowstock`, abra o Query Tool e rode `database/schema.sql` e depois `database/seed.sql`.
+
+Os testes que usam o banco (`tests/catalogRepository.test.js`) são pulados quando não existe `.env`, para não quebrar o `npm test` de quem ainda não configurou o PostgreSQL.
+
+Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.example`, sem senha real, vai para o Git.
 
 ---
 
