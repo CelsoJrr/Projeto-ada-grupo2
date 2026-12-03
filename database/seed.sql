@@ -21,3 +21,9 @@ INSERT INTO vehicles (id, max_weight, max_volume, status) VALUES
 -- Histórico inicial: por isso o VEI-004 está ocupado
 INSERT INTO dispatches (material_id, vehicle_id, dispatched_at) VALUES
   ('MAT-006', 'VEI-004', '2026-11-28T10:00:00Z');
+
+-- Usuários de teste da tela de login (issue #30). Emails e senhas fictícios.
+-- admin@flowstock.com.br / admin  ·  carla.lima@flowstock.com.br / 123456
+INSERT INTO users (name, email, password_hash, role) VALUES
+  ('Administrador', 'admin@flowstock.com.br', crypt('admin', gen_salt('bf')), 'admin'),
+  ('Carla Lima', 'carla.lima@flowstock.com.br', crypt('123456', gen_salt('bf')), 'operadora');
