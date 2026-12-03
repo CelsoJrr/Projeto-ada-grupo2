@@ -15,6 +15,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 
 ## Integrante 1 · Materiais e transporte
 
+### 2026-12-03 · #4 · dados simulados e validação
+- **O que mudou:** mocks com os 6 materiais e 5 veículos da #2, devolvendo cópias, e as funções `isValidMaterial` e `isValidVehicle`.
+- **Arquivos:** `src/materials/mockMaterials.js`, `src/materials/materialService.js`, `src/transport/mockVehicles.js`, `src/transport/transportService.js`, `tests/materialService.test.js`, `tests/transportService.test.js`, `tests/fixtures/catalogConstants.js`.
+- **Por quê:** desenvolver o catálogo antes do banco e impedir que registros inválidos entrem no índice.
+- **Contratos:** mocks seguem a interface do repositório da #2. A validação espera `URGENCY_POINTS` (objeto), `MATERIAL_STATUS` e `VEHICLE_STATUS` (lista ou objeto) em `src/shared/constants.js`, da #3.
+- **Como testar:** `node tests/materialService.test.js` e `node tests/transportService.test.js`.
+- **Uso de IA:** Claude Code escreveu o código e os testes e os executou. Foi descartado criar `src/shared/constants.js` nesta tarefa, por ser da área do Integrante 3.
+- **Pendências:** a #3 precisa entregar `src/shared/constants.js` antes do merge; depois, apagar `tests/fixtures/catalogConstants.js` e a linha que o carrega nos dois testes.
+
 ## Integrante 2 · Priorização e fila
 
 ### 2026-12-03 · #8 · cálculo de prioridade
