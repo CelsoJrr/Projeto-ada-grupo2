@@ -51,6 +51,15 @@ Todos os exemplos completos de requisição e resposta estão em [docs/api.md](a
 - `tests/reportService.test.js`: valida com os dados da `#2` o resumo (`5` pendentes, `1` expedido, `3` veículos disponíveis e `18480` kg via `calculateTotalWeight`), o ranking na data de referência e o histórico.
 - Os testes rodam em silêncio com `console.assert` pelo executor `tests/run-all.js` (`npm test`), além da verificação manual das rotas HTTP com `npm start` e `curl.exe`.
 
+## Alternativas consideradas
+
+| Alternativa | Por que não foi usada |
+|---|---|
+| Buscar no array `skipped` para não repetir ID na rodada | Percorrer `skipped` custa O(n) a cada item; o `Set` local (`evaluatedIds`) verifica em O(1) sem manter estado entre chamadas |
+| Exigir PostgreSQL sempre configurado no `src/app.js` | Sem os repositórios simulados em memória (`createMockRepositories`), quem ainda não configurou o `.env` não consegue subir a API nem testar as rotas |
+| Retornar erro HTTP `400` ou `404` quando não há material viável | Não é falha nem requisição inválida (RN12); retornar `200` com `dispatched: false` e `skipped` permite ao frontend mostrar o motivo sem tratar como erro |
+| Usar classes (`class`) ou framework de testes (Jest) | Os padrões do grupo definem funções fábrica em CommonJS sem classes e testes nativos com `console.assert` |
+
 ## Uso de IA
 
 Usei o Antigravity (assistente de código) nas entregas das issues `#3`, `#11`, `#12` e na organização desta documentação:

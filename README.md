@@ -165,7 +165,7 @@ Tabelas PostgreSQL: `materials`, `vehicles` e `dispatches` (um material tem no m
 | **Map** | Índice de materiais por código | Busca por código em O(1) em média, sem percorrer a lista |
 | **Array** | Lista de veículos, histórico de expedições, resultados de consultas | Percurso sequencial simples para filtrar veículos compatíveis |
 | **Fila de prioridade (feita do zero)** | Ordena os materiais pendentes para expedição | Permite consultar e remover o de maior prioridade sem reordenar a cada consulta |
-| **Set** (opcional) | Evitar repetir IDs na mesma rodada de expedição | Verificação de pertencimento em O(1); só entra se for necessário |
+| **Set** | Evitar repetir IDs na mesma rodada de expedição (`evaluatedIds` em `dispatchNext`) | Verificação de pertencimento em O(1) |
 
 ### Estrutura feita do zero
 
@@ -188,6 +188,9 @@ A **fila de prioridade** é implementada pelo grupo com **funções e objetos, s
 | Fila de prioridade | `ORDER BY` do SQL | Tiraria a lógica do JavaScript e não cumpriria o requisito da estrutura feita do zero |
 | Fila | FIFO pura | Não considera a urgência; só serve se os materiais forem classificados antes |
 | Evitar expedição duplicada | Set de IDs | Pode duplicar a informação do status e exigir sincronização; o status e a restrição `UNIQUE` do banco já resolvem |
+| Evitar reavaliar material na mesma rodada de expedição | Buscar o ID no array `skipped` | Percorrer `skipped` custa O(n) a cada item; o `Set` local (`evaluatedIds`) checa em O(1) sem guardar estado entre chamadas |
+| Alternar entre PostgreSQL e mocks sem `.env` | Exigir PostgreSQL sempre configurado | Sem o fallback em memória (`createMockRepositories` em `src/app.js`), quem ainda não configurou o banco não consegue subir a API nem testar as rotas |
+| Indicar "nenhum material viável" em `POST /api/dispatch` | Retornar erro HTTP 400 ou 404 | Não é erro de requisição nem falha do servidor (RN12); retornar HTTP `200` com `dispatched: false` e `skipped` deixa o frontend mostrar o motivo normalmente |
 | Soma de pesos | Laço ou `reduce` | Mais simples e sem custo de pilha de chamadas; a recursão foi mantida para atender ao requisito |
 
 ---
@@ -207,6 +210,8 @@ Sendo **n** o número de materiais e **v** o número de veículos:
 | Fila: `peek` / `size` / `isEmpty` | O(1) | |
 | Fila: `toArray` | O(n) | Copia os itens |
 | Construir a fila com n inserções | O(n²) no pior caso | n inserções de O(n) |
+| Rodada de expedição (`dispatchNext`) | O(n² + n·v) no pior caso | Constrói a fila (O(n²)) e percorre até achar veículo compatível (até n materiais × v veículos); `evaluatedIds` (`Set`) checa repetição em O(1) |
+| Resumo (`GET /api/summary`) | O(n + v) tempo e O(n) espaço | Conta pendentes e expedidos em O(n), filtra veículos em O(v) e chama `calculateTotalWeight` (pilha O(n)) |
 | Histórico: adicionar registro | O(1) amortizado | `push` no array |
 | Soma recursiva de pesos | O(n) tempo e O(n) espaço | A pilha de chamadas cresce com n |
 
@@ -229,6 +234,10 @@ A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrend
   - `tests/materialService.test.js`: validação de cada campo do material; listar e buscar por código no Map; ID inexistente devolve `null`; ID repetido e material inválido ficam de fora; novo `load()` reflete o repositório; falha do repositório mantém o índice anterior.
   - `tests/transportService.test.js`: veículo `busy` ou em `maintenance` não é escolhido; peso ou volume insuficiente é rejeitado; capacidade exatamente igual é aceita; entre dois compatíveis fora de ordem vence o de menor ID; sem compatível devolve `null`; o array e os objetos recebidos não mudam.
   - `tests/catalogRoutes.test.js`: `GET /api/materials`, busca com `?id=`, 404 `MATERIAL_NOT_FOUND` e `GET /api/vehicles`.
+- Expedição e API (Integrante 3):
+  - `tests/dispatchService.test.js`: expede o material viável de maior prioridade; pula `MAT-005` (`NO_COMPATIBLE_VEHICLE`) na sequência da `#2`; retorna `dispatched: false` (`NO_VIABLE_MATERIAL`) sem chamar `saveDispatch`; bloqueia reexpedição de material já expedido; avalia cada material no máximo uma vez por chamada (`Set`); propaga `NOT_ELIGIBLE` sem estado parcial.
+  - `tests/reportService.test.js`: resumo com os dados da `#2` (`5` pendentes, `1` expedido, `3` veículos disponíveis e `18480` kg via `calculateTotalWeight`), ranking ordenado na data de referência e histórico.
+  - Rotas HTTP (`src/routes/dispatchRoutes.js`): `GET /api/priority`, `POST /api/dispatch` (`201` ao expedir e `200` sem material viável), `GET /api/dispatches` e `GET /api/summary`.
 
 ```bash
 npm test                           # roda todos os testes
@@ -289,7 +298,7 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 |------------|--------|---------------------|
 | [Celso Junior](https://github.com/CelsoJrr) | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
 | [Eduardo Padilha](https://github.com/Jet-black999) | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
-| [Ana Maciel](https://github.com/Ana-Maciel-Say) | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
+| [Ana Maciel](https://github.com/Ana-Maciel-Say) | **3. Expedição e API** | Servidor Express (`src/app.js`, com fallback em memória sem `.env`), contratos da API (`docs/api.md`), serviço de expedição (`dispatchNext`), relatórios, rotas e testes |
 | [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, integração do banco com o back-end, tela de login (`login.html` e rota `POST /api/login`) e publicação no Render |
 | [Franciele Neves](https://github.com/francielleneves) | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
@@ -321,7 +330,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
 | Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
-| Expedição e API (Ana Maciel) | Estrutura Express (`#3`), `dispatchService` (`#11`), `reportService` e `dispatchRoutes` (`#12`), contratos em `docs/api.md` e testes com `console.assert` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` e `transportService.js`) antes do merge, usar classes ou adicionar framework de testes |
+| Expedição e API (Ana Maciel) | Antigravity gerou e ajudou a validar o código, os testes e a documentação das issues `#3`, `#11`, `#12` e `#20`: servidor Express em `src/app.js` (com fallback em memória sem `.env`), constantes em `src/shared/constants.js`, contratos em `docs/api.md`, `dispatchService`, `reportService`, `dispatchRoutes`, testes com `console.assert` e `docs/expedicao-e-api.md` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` da `#7` e `transportService.js` da `#6`) antes do merge, deixando apenas um fallback temporário em `src/app.js`. Usar classes (mantidas funções fábrica em CommonJS) ou instalar framework de testes como Jest (mantido `console.assert` puro) |
 | Catálogo de materiais e transporte (Celso) | Claude Code escreveu e executou o código e os testes das issues #4 a #7: mocks, validação, índice com `Map`, escolha do veículo compatível e rotas do catálogo. Também ajudou a revisar o PR #28 e a escrever esta parte do README | Ordenar os veículos com `sort` para achar o menor ID, porque um percurso basta e não altera o array recebido. Ler o `Map` direto nas rotas, porque as funções devolvem cópias e assim ninguém altera o índice sem querer. Criar `src/shared/constants.js` e mexer no `src/app.js`, porque são da área do Integrante 3 |
 | `TODO` | `TODO` | `TODO` |
 
