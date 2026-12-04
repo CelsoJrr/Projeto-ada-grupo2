@@ -15,6 +15,7 @@ Esta é a parte do sistema que guarda os dados. Materiais, veículos e o histór
 | `src/database/setup.js` | Roda o schema e o seed sem precisar do pgAdmin |
 | `src/database/catalogRepository.js` | Lê materiais e veículos |
 | `src/database/dispatchRepository.js` | Lê o histórico e grava uma expedição (com transação) |
+| `src/database/userRepository.js` | Confere email e senha do login (o hash é comparado dentro do banco) |
 | `docs/der.md` | Diagrama entidade-relacionamento |
 
 ## Modelo relacional

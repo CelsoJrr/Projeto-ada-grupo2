@@ -228,6 +228,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude montou o sumário e conferiu se os links batem com os títulos.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · login · tela de login e rota POST /api/login
+- **O que mudou:** criei a tela de login (`login.html` e `login.js`), a rota `POST /api/login` e a função `findUserByLogin`, que confere a senha com hash dentro do PostgreSQL. O painel agora volta para o login se ninguém entrou, e mostra o nome do usuário com um botão de sair. No modo sem banco e no `?mock`, os mesmos 2 usuários de teste funcionam.
+- **Arquivos:** `src/database/userRepository.js`, `src/routes/authRoutes.js`, `src/app.js`, `public/login.html`, `public/login.js`, `public/index.html`, `public/app.js`, `public/styles.css`, `public/mockApi.js`, `tests/authRoutes.test.js`, `tests/userRepository.test.js`, `docs/api.md`, `docs/banco-de-dados.md`, `README.md`
+- **Por quê:** o grupo decidiu fazer a tela de login do mockup e eu fiquei com ela. A tabela `users` e os usuários de teste já existiam (#30).
+- **Contratos:** nova rota `POST /api/login` (documentada no `docs/api.md`). Mexi em arquivos de outras áreas (`src/app.js`, `public/`) por decisão do grupo; aviso no grupo.
+- **Como testar:** `npm test`; abrir http://localhost:3000, entrar com `admin@flowstock.com.br` / `admin` ou `carla.lima@flowstock.com.br` / `123456`; senha errada mostra "Email ou senha incorretos".
+- **Uso de IA:** Claude escreveu o código e os testes comigo e testou a tela no navegador. Ficou de fora token ou sessão no servidor, para manter simples de explicar.
+- **Pendências:** as rotas da API não são protegidas pelo login (só a tela). No Render, precisa de "Manual Deploy" para o login aparecer.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.

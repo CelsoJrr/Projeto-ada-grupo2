@@ -36,7 +36,7 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
 
 Em uma operação industrial, vários materiais aguardam transporte ao mesmo tempo, e nem todos podem sair primeiro. O FlowStock ajuda a decidir **qual material deve ser expedido primeiro**, considerando a urgência e o tempo de espera de cada um, e verifica se existe um **veículo disponível e compatível** (peso e volume) para levá-lo.
 
-O sistema:
+Depois do login (email e senha), o sistema:
 
 1. calcula a prioridade de cada material pendente;
 2. organiza os materiais em uma fila de prioridade;
@@ -48,7 +48,9 @@ O sistema:
 
 ### Fora do escopo (evolução futura)
 
-CRUD completo, autenticação e perfis de acesso, otimização de rotas, agrupamento de cargas, gestão completa de estoque e manutenção, dashboard avançado e deploy público.
+CRUD completo, permissões diferentes por perfil de acesso, otimização de rotas, agrupamento de cargas, gestão completa de estoque e manutenção e dashboard avançado.
+
+O login é simples, de projeto acadêmico: confere email e senha no banco e guarda o usuário no navegador até ele sair. Não há token nem sessão no servidor, então as rotas da API não são protegidas.
 
 ---
 
@@ -98,7 +100,7 @@ Repositórios (pg)  ──►  PostgreSQL
 ### Estrutura de pastas (planejada)
 
 ```
-public/       frontend (index.html, styles.css, app.js)
+public/       frontend (login.html, index.html, styles.css, app.js)
 src/
   materials/  catálogo de materiais
   transport/  veículos e compatibilidade
@@ -119,6 +121,7 @@ README.md
 
 | Método e rota          | Ação                                                        |
 |------------------------|-------------------------------------------------------------|
+| `POST /api/login`      | Confere email e senha da tela de login                      |
 | `GET /api/materials`   | Lista materiais (`?id=` busca por código)                   |
 | `GET /api/vehicles`    | Lista veículos e estados                                    |
 | `POST /api/vehicles/:id/release` | Entrega concluída: o veículo ocupado volta a ficar disponível |
@@ -247,6 +250,8 @@ npm start
 
 Sem o terminal, dá para fazer os passos 3 e 4 no pgAdmin: crie o banco `flowstock`, abra o Query Tool e rode `database/schema.sql` e depois `database/seed.sql`.
 
+Ao abrir http://localhost:3000, a tela de login aparece primeiro. Usuários de teste (fictícios): `admin@flowstock.com.br` / `admin` e `carla.lima@flowstock.com.br` / `123456`.
+
 Os testes que usam o banco (`tests/catalogRepository.test.js`) são pulados quando não existe `.env`, para não quebrar o `npm test` de quem ainda não configurou o PostgreSQL.
 
 Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.example`, sem senha real, vai para o Git.
@@ -260,7 +265,7 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 | [Celso Junior](https://github.com/CelsoJrr) | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
 | [Eduardo Padilha](https://github.com/Jet-black999) | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
 | [Ana Maciel](https://github.com/Ana-Maciel-Say) | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
-| [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição |
+| [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, tela de login (`login.html` e rota `POST /api/login`) |
 | [Franciele Neves](https://github.com/francielleneves) | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
