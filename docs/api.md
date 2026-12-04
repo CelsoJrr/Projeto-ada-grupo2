@@ -93,6 +93,30 @@ Lista os veículos e seus estados atuais.
 
 ---
 
+### `POST /api/vehicles/:id/release`
+
+Entrega concluída: o veículo ocupado (`busy`) volta a ficar disponível (`available`) e pode levar outro material.
+
+**Resposta `200`:** o veículo atualizado.
+
+```json
+{
+  "id": "VEI-004",
+  "maxWeight": 5000,
+  "maxVolume": 20,
+  "status": "available"
+}
+```
+
+**Erros:**
+
+| Status | `code` | Quando |
+|---|---|---|
+| `404` | `VEHICLE_NOT_FOUND` | O veículo não existe |
+| `409` | `VEHICLE_NOT_BUSY` | O veículo não está ocupado (já livre ou em manutenção) |
+
+---
+
 ### `GET /api/priority`
 
 Retorna o ranking dos materiais pendentes com o detalhamento da pontuação (`P = U + 3 × T`).
