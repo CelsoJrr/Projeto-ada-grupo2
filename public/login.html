@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowStock · Entrar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <main class="login">
+    <div class="login__brand">
+      <span class="brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h6"/></svg>
+      </span>
+      <span class="login__name">FlowStock</span>
+    </div>
+
+    <form id="login-form" class="card login__card" novalidate>
+      <h1>Entrar</h1>
+      <p class="muted">Acesse a fila de expedição com o seu email.</p>
+
+      <!-- Erro do login (email ou senha incorretos, API fora do ar) -->
+      <div id="login-error" class="message message--error" role="alert" hidden></div>
+
+      <label class="field">
+        <span>Email</span>
+        <input id="login-email" name="email" type="email" autocomplete="username"
+               placeholder="voce@flowstock.com.br" required>
+      </label>
+
+      <label class="field">
+        <span>Senha</span>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button id="login-button" class="button button--primary button--block" type="submit">Entrar</button>
+    </form>
+
+    <p class="login__hint muted small">
+      Usuários de teste: <strong>admin@flowstock.com.br</strong> / admin ·
+      <strong>carla.lima@flowstock.com.br</strong> / 123456
+    </p>
+  </main>
+
+  <!-- Com ?mock na URL, o login usa o JSON simulado, igual ao index.html -->
+  <script src="mockApi.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
