@@ -33,6 +33,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude Code escreveu o serviço e os testes e os executou (Node 24; não testado no Node 18). Foi rejeitado ler o `Map` direto nas rotas: as funções devolvem cópias para ninguém alterar o índice sem querer.
 - **Pendências:** nenhuma
 
+### 2026-12-03 · #6 · serviço de transporte e veículo compatível
+- **O que mudou:** `createTransportService(repository)`, que devolve `{ listVehicles }` só com veículos válidos, e a função pura `findCompatibleVehicle(material, vehicles)`: entre os disponíveis com peso e volume suficientes, devolve o de menor ID, ou `null`.
+- **Arquivos:** `src/transport/transportService.js`, `tests/transportService.test.js`.
+- **Por quê:** a expedição precisa escolher um veículo de forma previsível. A função percorre o array uma vez (O(v)), sem ordenar nem alterar o que recebe.
+- **Contratos:** segue a #6. `findCompatibleVehicle` é exportada pelo módulo, não pelo objeto do serviço.
+- **Como testar:** `node tests/transportService.test.js`.
+- **Uso de IA:** Claude Code escreveu o serviço e os testes e os executou (Node 24; não testado no Node 18). Foi rejeitado ordenar o array para pegar o menor ID, porque um percurso basta e não mexe nos dados recebidos.
+- **Pendências:** nenhuma
+
 ## Integrante 2 · Priorização e fila
 
 ### 2026-12-03 · #8 · cálculo de prioridade
