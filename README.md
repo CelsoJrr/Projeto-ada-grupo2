@@ -6,6 +6,11 @@ Sistema de priorização logística e simulação de expedição de materiais in
 
 Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividade Principal 2: um sistema com estruturas de dados.
 
+<p align="center">
+  <a href="https://flowstock-mfhp.onrender.com"><b>🚀 Abra aqui o FlowStock online</b></a><br>
+  <sub>No primeiro acesso, o site pode levar uns 50 segundos para abrir.</sub>
+</p>
+
 ---
 
 ## 1. Descrição do sistema
