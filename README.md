@@ -6,8 +6,6 @@ Sistema de priorização logística e simulação de expedição de materiais in
 
 Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividade Principal 2: um sistema com estruturas de dados.
 
-> **Status:** rascunho do planejamento (Marco 2). As seções marcadas com `TODO` serão preenchidas conforme o projeto for implementado.
-
 ---
 
 ## 1. Descrição do sistema
@@ -99,6 +97,7 @@ README.md
 |------------------------|-------------------------------------------------------------|
 | `GET /api/materials`   | Lista materiais (`?id=` busca por código)                   |
 | `GET /api/vehicles`    | Lista veículos e estados                                    |
+| `POST /api/vehicles/:id/release` | Entrega concluída: o veículo ocupado volta a ficar disponível |
 | `GET /api/priority`    | Ranking de materiais pendentes com pontuação                |
 | `POST /api/dispatch`   | Expede o primeiro material viável                           |
 | `GET /api/dispatches`  | Histórico de expedições                                     |
@@ -180,8 +179,8 @@ A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrend
 - Testes por módulo para a compatibilidade de veículos e para a expedição.
 
 ```bash
-# TODO: ajustar os comandos quando os scripts existirem
-node tests/priorityQueue.test.js
+npm test                           # roda todos os testes
+node tests/priorityQueue.test.js   # só os testes da fila feita do zero
 ```
 
 ---
@@ -194,7 +193,7 @@ node tests/priorityQueue.test.js
 - Um material não pode ser expedido duas vezes.
 - A expedição atualiza o material, o veículo e o histórico em uma única transação, com rollback em caso de falha.
 - Sem veículo compatível, o material continua pendente e o próximo é avaliado. Se nenhum for viável, o sistema informa sem alterar o banco.
-- No MVP, o veículo não volta a ficar disponível depois da expedição.
+- Depois da expedição, o veículo fica ocupado até alguém clicar em "Entrega concluída" na tela de Veículos. Só veículo ocupado pode ser liberado; o em manutenção não.
 
 ---
 
