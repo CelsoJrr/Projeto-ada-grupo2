@@ -282,6 +282,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude fez a alteração.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · README · texto de abertura mais claro
+- **O que mudou:** reescrevi o parágrafo do começo do README para explicar o que a API é e para que serve, sem detalhes técnicos.
+- **Arquivos:** `README.md`
+- **Por quê:** o texto anterior estava confuso para quem abre o repositório pela primeira vez.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e ler o primeiro parágrafo.
+- **Uso de IA:** Claude reescreveu o texto.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.

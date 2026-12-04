@@ -2,7 +2,7 @@
   <img src="docs/logo-titulo.svg" alt="FlowStock" height="56">
 </h1>
 
-Sistema que decide **qual material industrial sai primeiro** e **em qual veículo**. Cada material pendente ganha uma pontuação (urgência + dias de espera) e entra numa fila de prioridade feita do zero; só é expedido se houver um veículo livre com peso e volume suficientes. Os dados ficam no PostgreSQL.
+O FlowStock é uma API com tela web para a expedição de uma indústria. Quando vários materiais esperam transporte ao mesmo tempo, ela mostra **qual deve sair primeiro**, pela urgência e pelos dias de espera, e **escolhe um veículo** que aguente o peso e o volume. Serve para a equipe de logística decidir a ordem de saída sem fazer contas na mão e registrar cada envio.
 
 <p align="center">
   <a href="https://flowstock-mfhp.onrender.com"><b>🚀 Abra aqui o FlowStock online</b></a><br>
