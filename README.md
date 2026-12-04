@@ -295,6 +295,10 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
 
+### Expedição e API (Integrante 3)
+
+Fluxo da expedição (RN11–12), contratos da API e testes: [docs/expedicao-e-api.md](docs/expedicao-e-api.md)
+
 ### Banco de dados (Integrante 4)
 
 Modelo relacional, transação com rollback e como instalar e rodar o banco: [docs/banco-de-dados.md](docs/banco-de-dados.md)
@@ -317,6 +321,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
 | Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
+| Expedição e API (Ana Maciel) | Estrutura Express (`#3`), `dispatchService` (`#11`), `reportService` e `dispatchRoutes` (`#12`), contratos em `docs/api.md` e testes com `console.assert` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` e `transportService.js`) antes do merge, usar classes ou adicionar framework de testes |
 | Catálogo de materiais e transporte (Celso) | Claude Code escreveu e executou o código e os testes das issues #4 a #7: mocks, validação, índice com `Map`, escolha do veículo compatível e rotas do catálogo. Também ajudou a revisar o PR #28 e a escrever esta parte do README | Ordenar os veículos com `sort` para achar o menor ID, porque um percurso basta e não altera o array recebido. Ler o `Map` direto nas rotas, porque as funções devolvem cópias e assim ninguém altera o índice sem querer. Criar `src/shared/constants.js` e mexer no `src/app.js`, porque são da área do Integrante 3 |
 | `TODO` | `TODO` | `TODO` |
 
