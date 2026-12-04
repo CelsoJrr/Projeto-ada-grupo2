@@ -80,6 +80,24 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Codex implementou o serviço e a recursão e verificou os resultados com os dados simulados da #2.
 - **Pendências:** integração com a API após a #3.
 
+### 2026-12-04 · #20 · identificação do Integrante 2 no README
+- **O que mudou:** inclusão do nome Eduardo Padilha com link para o perfil GitHub Jet-black999.
+- **Arquivos:** `README.md`.
+- **Por quê:** identificar o responsável pelo módulo de priorização e fila na seção da equipe.
+- **Contratos:** nenhum.
+- **Como testar:** conferir o nome e o destino do link na linha do Integrante 2.
+- **Uso de IA:** Codex atualizou a linha da equipe e conferiu o texto e o link.
+- **Pendências:** validação local pelo integrante.
+
+### 2026-12-04 · #20 · lista completa de integrantes no README
+- **O que mudou:** preenchimento dos nomes da equipe e inclusão dos links para os perfis do GitHub na tabela de integrantes.
+- **Arquivos:** `README.md`.
+- **Por quê:** identificar as cinco pessoas e facilitar o acesso aos seus perfis.
+- **Contratos:** nenhum.
+- **Como testar:** conferir a ordem dos integrantes, a capitalização dos nomes e os destinos dos links na seção da equipe.
+- **Uso de IA:** Codex atualizou a tabela e conferiu os nomes e links.
+- **Pendências:** validação local pelo integrante.
+
 ## Integrante 3 · Expedição e API
 
 ### 2026-12-03 · #3 · esqueleto do projeto e servidor Express
