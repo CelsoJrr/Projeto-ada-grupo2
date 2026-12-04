@@ -171,8 +171,6 @@ Tabelas PostgreSQL: `materials`, `vehicles` e `dispatches` (um material tem no m
 
 A **fila de prioridade** é implementada pelo grupo com **funções e objetos, sem classes**. Internamente usa um array ordenado, mas ele fica encapsulado: quem usa a fila só acessa por `enqueue`, `dequeue`, `peek`, `size`, `isEmpty` e `toArray`. A regra de acesso é "sai primeiro quem tem maior pontuação".
 
-`TODO:` confirmar com o professor se a fila de prioridade atende ao requisito. Plano alternativo: classificar os materiais antes e inseri-los em uma fila FIFO própria.
-
 ---
 
 ## 5. Alternativas consideradas
@@ -221,7 +219,6 @@ Sendo **n** o número de materiais e **v** o número de veículos:
 
 A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrendo o array por índice. O caso base é atingir o fim do array. Ela é usada no resumo (`GET /api/summary`).
 
-`TODO:` anexar o código final e a explicação da pilha de chamadas.
 
 ---
 
@@ -239,10 +236,7 @@ A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrend
   - `tests/reportService.test.js`: resumo com os dados da `#2` (`5` pendentes, `1` expedido, `3` veículos disponíveis e `18480` kg via `calculateTotalWeight`), ranking ordenado na data de referência e histórico.
   - Rotas HTTP (`src/routes/dispatchRoutes.js`): `GET /api/priority`, `POST /api/dispatch` (`201` ao expedir e `200` sem material viável), `GET /api/dispatches` e `GET /api/summary`.
 
-```bash
-npm test                           # roda todos os testes
-node tests/priorityQueue.test.js   # só os testes da fila feita do zero
-```
+
 
 ---
 
@@ -332,7 +326,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 | Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
 | Expedição e API (Ana Maciel) | Antigravity gerou e ajudou a validar o código, os testes e a documentação das issues `#3`, `#11`, `#12` e `#20`: servidor Express em `src/app.js` (com fallback em memória sem `.env`), constantes em `src/shared/constants.js`, contratos em `docs/api.md`, `dispatchService`, `reportService`, `dispatchRoutes`, testes com `console.assert` e `docs/expedicao-e-api.md` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` da `#7` e `transportService.js` da `#6`) antes do merge, deixando apenas um fallback temporário em `src/app.js`. Usar classes (mantidas funções fábrica em CommonJS) ou instalar framework de testes como Jest (mantido `console.assert` puro) |
 | Catálogo de materiais e transporte (Celso) | Claude Code escreveu e executou o código e os testes das issues #4 a #7: mocks, validação, índice com `Map`, escolha do veículo compatível e rotas do catálogo. Também ajudou a revisar o PR #28 e a escrever esta parte do README | Ordenar os veículos com `sort` para achar o menor ID, porque um percurso basta e não altera o array recebido. Ler o `Map` direto nas rotas, porque as funções devolvem cópias e assim ninguém altera o índice sem querer. Criar `src/shared/constants.js` e mexer no `src/app.js`, porque são da área do Integrante 3 |
-| `TODO` | `TODO` | `TODO` |
+
 
 ---
 
