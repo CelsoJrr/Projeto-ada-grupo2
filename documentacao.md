@@ -174,6 +174,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu a troca e rodou o teste ponta a ponta; mantive os dados simulados como alternativa para quem não tiver o banco instalado.
 - **Pendências:** testar pela interface no meu PC.
 
+### 2026-12-04 · #19 · botão "Entrega concluída" e mensagem curta
+- **O que mudou:** veículo ocupado ganhou o botão "Entrega concluída", que o deixa disponível de novo. Quando não há veículo livre, a mensagem vermelha virou uma linha só, e a lista de materiais pulados mostra no máximo 3.
+- **Arquivos:** `src/database/catalogRepository.js` (`releaseVehicle`), `src/transport/transportService.js`, `src/routes/catalogRoutes.js` (`POST /api/vehicles/:id/release`), `src/app.js` (dados simulados), `public/app.js`, `public/index.html`, `public/styles.css`, `public/mockApi.js`, `docs/api.md` e testes de repositório, serviço e rota.
+- **Por quê:** na demonstração os veículos ficavam todos ocupados para sempre e o sistema travava com uma mensagem enorme. Agora o ciclo é completo: expedir, concluir a entrega e expedir de novo.
+- **Contratos:** rota nova `POST /api/vehicles/:id/release` (erros `VEHICLE_NOT_FOUND` 404 e `VEHICLE_NOT_BUSY` 409), documentada em `docs/api.md`. Mexe nas áreas do Celso (rota e serviço), da Ana (`app.js`) e da Fran (tela); grupo avisado antes.
+- **Como testar:** `node src/database/setup.js --demo`, `npm start`, clicar em "Expedir agora" até aparecer "Nenhum veículo livre", ir em Veículos, clicar em "Entrega concluída" e expedir de novo. Testado com o banco e com `?mock`. `npm test` passa com e sem `.env`.
+- **Uso de IA:** Claude escreveu o código e os testes e testou pela tela; a regra de só liberar veículo ocupado (não o em manutenção) fica no banco, no `WHERE status = 'busy'`.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
