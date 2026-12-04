@@ -145,6 +145,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Antigravity redigiu `docs/expedicao-e-api.md` e atualizou `README.md` e `documentacao.md` com base no código e nos registros reais das entregas `#3`, `#11` e `#12`.
 - **Pendências:** os demais integrantes preencherem suas próprias linhas e removerem os `TODO` restantes na `#20`.
 
+### 2026-12-04 · #20 · detalhamento dos resumos e citação explícita do Antigravity no README
+- **O que mudou:** ampliação dos resumos da Integrante 3 no `README.md` seguindo o padrão dos demais integrantes: uso efetivo do `Set` (`evaluatedIds`) na seção 4, alternativas consideradas do módulo na seção 5, custos de `dispatchNext` e `GET /api/summary` na seção 6, cobertura de `dispatchService.test.js`, `reportService.test.js` e `dispatchRoutes.js` na seção 8, resumo de entregas na seção 11 e citação explícita ao **Antigravity** na seção 13 (mantendo o link para `docs/expedicao-e-api.md#uso-de-ia`); adicionada também a tabela de alternativas consideradas em `docs/expedicao-e-api.md`.
+- **Arquivos:** `README.md`, `docs/expedicao-e-api.md`, `documentacao.md`
+- **Por quê:** alinhar o nível de detalhe da documentação da Integrante 3 aos exemplos de Celso (Integrante 1) e Isadora (Integrante 4) e deixar a ferramenta de IA explicitada diretamente no `README.md`.
+- **Contratos:** nenhum contrato alterado.
+- **Como testar:** conferir no `README.md` as seções 4, 5, 6, 8, 11 e 13 e em `docs/expedicao-e-api.md` a seção `Alternativas consideradas`.
+- **Uso de IA:** Antigravity redigiu os ajustes de documentação com base no código e nos registros reais já existentes em `src/app.js`, `src/dispatch/dispatchService.js`, `src/reports/reportService.js`, `src/routes/dispatchRoutes.js` e `tests/`.
+- **Pendências:** os demais integrantes preencherem suas próprias linhas e removerem os `TODO` restantes na `#20`.
+
 ## Integrante 4 · PostgreSQL e SQL
 
 ### 2026-12-03 · #13 · schema e dados fictícios
