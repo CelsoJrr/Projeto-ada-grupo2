@@ -115,7 +115,25 @@
     };
   }
 
-  function route(method, path) {
+  // Usuários de teste do seed.sql (no banco a senha fica com hash)
+  const users = [
+    { id: 1, name: 'Administrador', email: 'admin@flowstock.com.br', password: 'admin', role: 'admin' },
+    { id: 2, name: 'Carla Lima', email: 'carla.lima@flowstock.com.br', password: '123456', role: 'operadora' },
+  ];
+
+  function login(body) {
+    const { email, password } = body;
+    if (!email || !password) {
+      return { status: 400, body: { error: { code: 'INVALID_LOGIN_DATA', message: 'Informe o email e a senha' } } };
+    }
+    const user = users.find((u) => u.email === email.trim().toLowerCase() && u.password === password);
+    if (!user) {
+      return { status: 401, body: { error: { code: 'INVALID_CREDENTIALS', message: 'Email ou senha incorretos' } } };
+    }
+    return { status: 200, body: { id: user.id, name: user.name, email: user.email, role: user.role } };
+  }
+
+  function route(method, path, body) {
     const url = new URL(path, 'http://mock.local');
 
     if (method === 'GET' && url.pathname === '/api/materials') {
@@ -132,6 +150,7 @@
     if (method === 'GET' && url.pathname === '/api/dispatches') return { status: 200, body: copy(dispatches) };
     if (method === 'GET' && url.pathname === '/api/summary') return { status: 200, body: getSummary() };
     if (method === 'POST' && url.pathname === '/api/dispatch') return dispatchNext();
+    if (method === 'POST' && url.pathname === '/api/login') return login(body);
 
     const release = url.pathname.match(/^\/api\/vehicles\/([^/]+)\/release$/);
     if (method === 'POST' && release) {
@@ -158,7 +177,7 @@
           reject(new TypeError('Failed to fetch'));
           return;
         }
-        resolve(route(method, path));
+        resolve(route(method, path, options.body ? JSON.parse(options.body) : {}));
       }, 350);
     });
   }

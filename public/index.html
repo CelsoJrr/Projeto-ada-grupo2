@@ -42,6 +42,18 @@
         <strong id="reference-date">–</strong>
         <!-- Aparece só quando a página usa o JSON simulado (mockApi.js) -->
         <span id="mock-badge" class="tag tag--warning" hidden>Dados simulados</span>
+
+        <!-- Usuário que entrou pela tela de login (login.html) -->
+        <div class="user">
+          <span class="user__avatar" id="user-initial" aria-hidden="true">–</span>
+          <div class="user__info">
+            <strong id="user-name">–</strong>
+            <span id="user-role" class="sidebar__label">–</span>
+          </div>
+          <button id="logout-button" class="user__logout" type="button" title="Sair" aria-label="Sair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+          </button>
+        </div>
       </div>
     </aside>
 

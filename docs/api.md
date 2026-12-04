@@ -41,6 +41,32 @@ Verifica se o servidor está no ar.
 
 ---
 
+### `POST /api/login`
+
+Confere email e senha da tela de login na tabela `users`. A senha é comparada com hash dentro do PostgreSQL (`crypt`).
+Não cria token nem sessão: a tela guarda o usuário no `sessionStorage` do navegador.
+
+**Corpo:**
+
+```json
+{ "email": "carla.lima@flowstock.com.br", "password": "123456" }
+```
+
+**Resposta `200`:** o usuário, sem a senha.
+
+```json
+{ "id": 2, "name": "Carla Lima", "email": "carla.lima@flowstock.com.br", "role": "operadora" }
+```
+
+**Erros:**
+
+| Status | `code` | Quando |
+|---|---|---|
+| `400` | `INVALID_LOGIN_DATA` | Email ou senha vazios |
+| `401` | `INVALID_CREDENTIALS` | Email ou senha incorretos (a mesma mensagem para os dois, para não revelar qual existe) |
+
+---
+
 ### `GET /api/materials`
 
 Lista todos os materiais ou busca um material pelo parâmetro `?id=`.

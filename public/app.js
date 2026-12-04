@@ -591,7 +591,45 @@ function showView() {
 // Início
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Usuário logado (guardado pela tela de login no sessionStorage)
+// ---------------------------------------------------------------------------
+
+const USER_KEY = 'flowstock-user';
+const ROLE_LABELS = { admin: 'Admin', operadora: 'Operadora' };
+
+// Sem usuário guardado, volta para a tela de login. Devolve o usuário ou null.
+function requireUser() {
+  let user = null;
+  try {
+    user = JSON.parse(sessionStorage.getItem(USER_KEY));
+  } catch (error) {
+    user = null;
+  }
+  if (!user || !user.name) {
+    window.location.replace(`login.html${window.location.search}`);
+    return null;
+  }
+  return user;
+}
+
+function renderUser(user) {
+  $('#user-name').textContent = user.name;
+  $('#user-role').textContent = ROLE_LABELS[user.role] || user.role;
+  $('#user-initial').textContent = user.name.charAt(0).toUpperCase();
+}
+
+function handleLogout() {
+  sessionStorage.removeItem(USER_KEY);
+  window.location.replace(`login.html${window.location.search}`);
+}
+
 function init() {
+  const user = requireUser();
+  if (!user) return;
+  renderUser(user);
+  $('#logout-button').addEventListener('click', handleLogout);
+
   $('#mock-badge').hidden = !USE_MOCK;
   $('#dispatch-button').addEventListener('click', handleDispatch);
   $('#search-form').addEventListener('submit', handleSearch);

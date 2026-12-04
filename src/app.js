@@ -15,6 +15,8 @@ const { createReportService } = require('./reports/reportService');
 const createDispatchRoutes = require('./routes/dispatchRoutes');
 const catalogRepository = require('./database/catalogRepository');
 const dispatchRepository = require('./database/dispatchRepository');
+const userRepository = require('./database/userRepository');
+const createAuthRoutes = require('./routes/authRoutes');
 
 // Fallback temporário enquanto a issue #6 não entra na main.
 function findCompatibleVehicleFallback(material, vehicles) {
@@ -120,6 +122,15 @@ function createMockRepositories() {
       vehicle.status = VEHICLE_STATUS.AVAILABLE;
       return { ...vehicle };
     },
+    // Usuários de teste do seed.sql. Só no modo sem banco: lá a senha é conferida com hash.
+    async findUserByLogin(email, password) {
+      const testUsers = [
+        { id: 1, name: 'Administrador', email: 'admin@flowstock.com.br', password: 'admin', role: 'admin' },
+        { id: 2, name: 'Carla Lima', email: 'carla.lima@flowstock.com.br', password: '123456', role: 'operadora' },
+      ];
+      const found = testUsers.find((user) => user.email === email.trim().toLowerCase() && user.password === password);
+      return found ? { id: found.id, name: found.name, email: found.email, role: found.role } : null;
+    },
   };
 }
 
@@ -133,7 +144,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Sem o .env, o sistema usa os dados simulados, para rodar sem banco.
 const usingDatabase = Boolean(process.env.PGDATABASE);
 const repositories = usingDatabase
-  ? { ...catalogRepository, ...dispatchRepository }
+  ? { ...catalogRepository, ...dispatchRepository, ...userRepository }
   : createMockRepositories();
 
 // Serviços (Integrantes 1, 2 e 3)
@@ -168,6 +179,9 @@ if (fs.existsSync(catalogRoutesPath)) {
 }
 
 app.use('/api', createDispatchRoutes({ dispatchService, reportService }));
+
+// Login (tela de login): confere email e senha na tabela users
+app.use('/api', createAuthRoutes({ userRepository: repositories }));
 
 // 404 para rotas /api desconhecidas
 app.use('/api', (req, res) => {
