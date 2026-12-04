@@ -125,6 +125,7 @@ const state = {
   filter: 'all',
   searchedId: null,
   isDispatching: false,
+  summaryAnimated: false, // os números do resumo só sobem do 0 na primeira vez
 };
 
 // ---------------------------------------------------------------------------
@@ -198,14 +199,41 @@ function message(variant, strongText, text, details = []) {
 // Renderização
 // ---------------------------------------------------------------------------
 
+// Quem pediu menos movimento no sistema operacional não vê as animações.
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Conta de 0 até o valor em ~0,8 s. format recebe o número e devolve o texto.
+function countUp(node, target, format = String) {
+  const end = Number(target);
+  if (REDUCED_MOTION || !Number.isFinite(end)) {
+    node.textContent = format(target);
+    return;
+  }
+  const duration = 800;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - (1 - progress) ** 3; // começa rápido e freia no fim
+    const value = progress === 1 ? end : Math.round(end * eased);
+    node.textContent = format(value);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 function renderSummary() {
   const { summary, vehicles } = state;
-  $('#stat-pending').textContent = summary.pendingCount;
-  $('#stat-dispatched').textContent = summary.dispatchedCount;
-  $('#stat-vehicles').textContent = vehicles.length > 0
-    ? `${summary.availableVehicles} de ${vehicles.length}`
-    : String(summary.availableVehicles);
-  $('#stat-weight').textContent = formatWeight(summary.pendingTotalWeight);
+  // Só anima na primeira vez que a tela abre; depois de expedir, troca direto.
+  const show = state.summaryAnimated
+    ? (node, value, format = String) => { node.textContent = format(value); }
+    : countUp;
+  state.summaryAnimated = true;
+
+  show($('#stat-pending'), summary.pendingCount);
+  show($('#stat-dispatched'), summary.dispatchedCount);
+  show($('#stat-vehicles'), summary.availableVehicles,
+    (n) => (vehicles.length > 0 ? `${n} de ${vehicles.length}` : String(n)));
+  show($('#stat-weight'), summary.pendingTotalWeight, formatWeight);
   setBlockState('summary', 'ready');
 }
 
@@ -241,7 +269,7 @@ function renderPriority() {
 
   renderNextMaterial(items[0]);
 
-  const rows = items.map((item, index) => el('tr', { className: index === 0 ? 'is-highlight' : '' }, [
+  const rows = items.map((item, index) => el('tr', { className: index === 0 ? 'is-highlight' : '', attrs: { 'data-id': item.id } }, [
     cell(`${item.position}º`),
     cell(item.id),
     cell(item.name),
@@ -461,6 +489,23 @@ async function handleRelease(vehicleId, button) {
   result.replaceChildren(feedback);
 }
 
+// Linha do material expedido desliza para a direita e some (~0,5 s).
+// Espera a animação acabar antes de recarregar a tabela.
+function slideOutRow(materialId) {
+  const row = document.querySelector(`#priority-body tr[data-id="${materialId}"]`);
+  if (!row || REDUCED_MOTION) return Promise.resolve();
+  row.classList.add('is-leaving');
+  return new Promise((resolve) => setTimeout(resolve, 500));
+}
+
+// Aviso verde no canto da tela que some sozinho depois de 3 s.
+function showToast(text) {
+  const toast = el('div', { className: 'toast', text: `✓ ${text}`, attrs: { role: 'status' } });
+  document.body.append(toast);
+  setTimeout(() => toast.classList.add('is-hiding'), 3000);
+  setTimeout(() => toast.remove(), 3400);
+}
+
 async function handleDispatch() {
   if (state.isDispatching) return; // Evita dois cliques seguidos virarem duas expedições
   state.isDispatching = true;
@@ -482,6 +527,8 @@ async function handleDispatch() {
         `expedido no veículo ${body.vehicle.id}. Ranking atualizado.`,
         details,
       );
+      await slideOutRow(body.material.id);
+      showToast(`Expedido no veículo ${body.vehicle.id}`);
     } else {
       const noVehicleFree = state.summary && state.summary.availableVehicles === 0;
       feedback = noVehicleFree
