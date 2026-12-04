@@ -44,7 +44,23 @@ function createTransportService(repository) {
     return vehicles.filter(isValidVehicle);
   }
 
-  return { listVehicles };
+  // Entrega concluída: libera um veículo ocupado para levar outro material.
+  async function releaseVehicle(id) {
+    const released = await repository.releaseVehicle(id);
+    if (released) return released;
+
+    // Nada mudou: descobre o motivo para devolver o erro certo.
+    const vehicles = await repository.listVehicles();
+    const found = vehicles.find((vehicle) => vehicle.id === id);
+    const error = found
+      ? new Error('O veículo não está ocupado')
+      : new Error('Veículo não encontrado');
+    error.code = found ? 'VEHICLE_NOT_BUSY' : 'VEHICLE_NOT_FOUND';
+    error.statusCode = found ? 409 : 404;
+    throw error;
+  }
+
+  return { listVehicles, releaseVehicle };
 }
 
 module.exports = { isValidVehicle, findCompatibleVehicle, createTransportService };
