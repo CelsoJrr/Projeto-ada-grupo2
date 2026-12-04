@@ -183,6 +183,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu o código e os testes e testou pela tela; a regra de só liberar veículo ocupado (não o em manutenção) fica no banco, no `WHERE status = 'busy'`.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · #20 · ajustes no README
+- **O que mudou:** tirei a linha "Status: rascunho", troquei o comando de testes por `npm test`, adicionei a rota `POST /api/vehicles/:id/release` na tabela de rotas e atualizei a regra de negócio do veículo, que agora volta a ficar disponível com o botão "Entrega concluída".
+- **Arquivos:** `README.md`
+- **Por quê:** deixar o README igual ao sistema entregue, como o enunciado pede.
+- **Contratos:** nenhum.
+- **Como testar:** ler as seções 3, 8 e 9 do README e rodar `npm test`.
+- **Uso de IA:** Claude conferiu o README com o enunciado e apontou o que estava desatualizado.
+- **Pendências:** nomes da equipe (seção 11), linhas de uso de IA dos outros integrantes (seção 13) e explicação da recursão (seção 7), que cada dono precisa escrever.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
