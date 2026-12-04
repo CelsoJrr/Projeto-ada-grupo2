@@ -180,6 +180,9 @@ A **fila de prioridade** é implementada pelo grupo com **funções e objetos, s
 | Necessidade | Alternativa | Por que não foi usada |
 |-------------|-------------|-----------------------|
 | Buscar material por código | Array com `find` | Busca em O(n); o Map resolve em O(1) |
+| Guardar os veículos | Map por ID | A escolha do veículo precisa olhar todos de qualquer jeito (O(v)), porque o compatível de menor ID só é conhecido depois de comparar todos. Ninguém busca veículo por ID nessa escolha, então o Map não traria ganho |
+| Rejeitar ID de material repetido | Set de IDs | O próprio Map já responde `has(id)` em O(1) enquanto é montado; um Set guardaria os mesmos IDs duas vezes |
+| Escolher o veículo de menor ID | Ordenar os compatíveis com `sort` | Custa O(v log v) e alteraria o array recebido; um único percurso guardando o menor resolve em O(v) |
 | Fila de prioridade | Heap | Mais eficiente para muitos itens, porém mais complexo para o prazo e o volume de dados do projeto |
 | Fila de prioridade | Array ordenado com `sort` a cada consulta | Reordena tudo a cada uso, e não seria uma estrutura própria |
 | Fila de prioridade | `ORDER BY` do SQL | Tiraria a lógica do JavaScript e não cumpriria o requisito da estrutura feita do zero |
@@ -196,6 +199,7 @@ Sendo **n** o número de materiais e **v** o número de veículos:
 | Operação | Custo | Observação |
 |----------|-------|------------|
 | `Map.get` / `Map.set` | O(1) em média | Depende da implementação por hash |
+| Construir o índice de materiais (`load`) | O(n) | Valida e insere cada material uma vez no Map |
 | Listar ou filtrar materiais | O(n) | Percurso linear |
 | Selecionar veículo compatível | O(v) | Percurso linear |
 | Fila: `enqueue` | O(n) | Inserção na posição correta, com deslocamento |
@@ -221,6 +225,10 @@ A função `calculateTotalWeight` soma o peso dos materiais pendentes percorrend
 - Testes com `console.assert` para a fila própria, rodando em silêncio quando tudo passa.
 - Casos cobertos: fila vazia, ordem de remoção, empate de pontuação e soma recursiva.
 - Testes por módulo para a compatibilidade de veículos e para a expedição.
+- Catálogo (Integrante 1):
+  - `tests/materialService.test.js`: validação de cada campo do material; listar e buscar por código no Map; ID inexistente devolve `null`; ID repetido e material inválido ficam de fora; novo `load()` reflete o repositório; falha do repositório mantém o índice anterior.
+  - `tests/transportService.test.js`: veículo `busy` ou em `maintenance` não é escolhido; peso ou volume insuficiente é rejeitado; capacidade exatamente igual é aceita; entre dois compatíveis fora de ordem vence o de menor ID; sem compatível devolve `null`; o array e os objetos recebidos não mudam.
+  - `tests/catalogRoutes.test.js`: `GET /api/materials`, busca com `?id=`, 404 `MATERIAL_NOT_FOUND` e `GET /api/vehicles`.
 
 ```bash
 npm test                           # roda todos os testes
@@ -309,6 +317,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
 | Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
+| Catálogo de materiais e transporte (Celso) | Claude Code escreveu e executou o código e os testes das issues #4 a #7: mocks, validação, índice com `Map`, escolha do veículo compatível e rotas do catálogo. Também ajudou a revisar o PR #28 e a escrever esta parte do README | Ordenar os veículos com `sort` para achar o menor ID, porque um percurso basta e não altera o array recebido. Ler o `Map` direto nas rotas, porque as funções devolvem cópias e assim ninguém altera o índice sem querer. Criar `src/shared/constants.js` e mexer no `src/app.js`, porque são da área do Integrante 3 |
 | `TODO` | `TODO` | `TODO` |
 
 ---
