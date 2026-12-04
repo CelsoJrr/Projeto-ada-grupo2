@@ -237,6 +237,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu o código e os testes comigo e testou a tela no navegador. Ficou de fora token ou sessão no servidor, para manter simples de explicar.
 - **Pendências:** as rotas da API não são protegidas pelo login (só a tela). No Render, precisa de "Manual Deploy" para o login aparecer.
 
+### 2026-12-04 · login · visual novo da tela de login
+- **O que mudou:** a tela de login ficou com o layout do mockup: lado escuro com a marca e a frase do sistema, e lado claro com o logo, o formulário, o erro com ícone e a lista dos usuários de teste. Tirei os números do mockup (pendentes, expedidos e veículos). Em tela pequena, aparece só o formulário.
+- **Arquivos:** `public/login.html`, `public/styles.css`
+- **Por quê:** deixar a tela igual ao mockup que o grupo escolheu.
+- **Contratos:** nenhum. Os ids usados pelo `login.js` não mudaram.
+- **Como testar:** abrir `public/login.html?mock` ou o site; senha errada mostra o erro, e `admin@flowstock.com.br` / `admin` entra no painel.
+- **Uso de IA:** Claude montou o HTML e o CSS a partir da imagem do mockup e testou no navegador.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
