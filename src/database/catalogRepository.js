@@ -50,4 +50,16 @@ async function listVehicles() {
   return rows.map(toVehicle);
 }
 
-module.exports = { listMaterials, getMaterial, listVehicles };
+// Entrega concluída: o veículo ocupado volta a ficar disponível.
+// Só muda se estiver ocupado (busy). Retorna o veículo atualizado, ou null se não mudou nada.
+async function releaseVehicle(id) {
+  const { rows } = await pool.query(
+    `UPDATE vehicles SET status = 'available'
+     WHERE id = $1 AND status = 'busy'
+     RETURNING id, max_weight, max_volume, status`,
+    [id]
+  );
+  return rows.length > 0 ? toVehicle(rows[0]) : null;
+}
+
+module.exports = { listMaterials, getMaterial, listVehicles, releaseVehicle };
