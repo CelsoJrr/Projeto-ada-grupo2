@@ -73,6 +73,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Antigravity gerou os arquivos do esqueleto, o executor de testes e `docs/api.md` a partir das issues `#2` e `#3`, e executou a verificação local. Nada foi rejeitado nesta etapa.
 - **Pendências:** nenhuma
 
+### 2026-12-03 · #11 · serviço de expedição (dispatchService)
+- **O que mudou:** implementação de `createDispatchService({ materialService, transportService, priorityService, dispatchRepository })` com `dispatchNext(referenceDate)` seguindo o fluxo da #11: recarrega materiais, monta a fila com `buildQueue`, busca veículos, percorre a fila avaliando cada material no máximo uma vez, registra em `skipped` com `NO_COMPATIBLE_VEHICLE` quando não há veículo compatível (RN11), grava com `saveDispatch` e recarrega o índice quando encontra veículo, retorna `{ dispatched: false, reason: 'NO_VIABLE_MATERIAL', message, skipped }` sem tocar no banco quando nenhum é viável (RN12) e propaga erros do `saveDispatch` (ex.: `NOT_ELIGIBLE`) sem estado parcial. Adicionados testes com repositórios falsos em memória em `tests/dispatchService.test.js`.
+- **Arquivos:** `src/dispatch/dispatchService.js`, `tests/dispatchService.test.js`, `documentacao.md`
+- **Por quê:** implementar a regra de negócio da expedição automática do primeiro material viável na fila de prioridade (RF08, RN08–12).
+- **Contratos:** nenhum contrato compartilhado alterado; segue as assinaturas e formatos de resposta definidos na `#2`, `#11` e `docs/api.md`. Aceita `findCompatibleVehicle` injetado em `transportService` ou exportado por `src/transport/transportService.js`.
+- **Como testar:** `node tests/dispatchService.test.js` e `npm test` (devem executar em silêncio e sair com código 0).
+- **Uso de IA:** Antigravity implementou `src/dispatch/dispatchService.js`, os testes em `tests/dispatchService.test.js` e o registro em `documentacao.md`, e executou a suíte local. Nos testes foi usado um dublê local de `findCompatibleVehicle` porque a `#6` ainda não estava na `main`.
+- **Pendências:** na integração da `#12`, conectar `dispatchService` às rotas de expedição e ao `transportService` definitivo da `#6`.
+
 ## Integrante 4 · PostgreSQL e SQL
 
 ### 2026-12-03 · #13 · schema e dados fictícios
