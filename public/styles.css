@@ -351,3 +351,51 @@ tr.is-highlight td:first-child { color: var(--primary); }
   .login-page { grid-template-columns: 1fr; }
   .login-hero { display: none; }
 }
+
+/* ---------- Animações ---------- */
+
+/* Bolinha girando branca, para usar dentro de botão azul */
+.spinner--light { border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+
+/* Login: estrada com o caminhão atravessando o lado escuro em loop */
+.road { position: relative; height: 52px; margin-top: 24px; overflow: hidden; border-bottom: 2px dashed #3a3f48; }
+.truck { position: absolute; bottom: 2px; left: -90px; width: 84px; height: 42px; stroke: none; animation: truck-drive 9s linear infinite; }
+.truck__box { fill: var(--primary); }
+.truck__cab { fill: #f59e42; }
+.truck__window { fill: #c9ccd3; }
+.truck__wheel { fill: #0d0e11; stroke: #c9ccd3; stroke-width: 1.5; }
+@keyframes truck-drive {
+  from { left: -90px; }
+  to { left: 100%; }
+}
+
+/* Login: tremidinha do formulário quando dá erro */
+.login__form.is-shaking { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* Painel: linha do material expedido desliza para a direita e some */
+#priority-body tr { transition: transform 0.5s ease, opacity 0.5s ease; }
+#priority-body tr.is-leaving { transform: translateX(60px); opacity: 0; }
+#priority-body tr.is-leaving td { background: var(--success-soft); }
+
+/* Painel: aviso verde no canto de baixo */
+.toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10;
+  padding: 12px 18px; border-radius: 10px;
+  background: var(--success); color: #fff; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18);
+  animation: toast-in 0.3s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.toast.is-hiding { opacity: 0; transform: translateY(10px); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Quem pediu menos movimento no sistema não vê caminhão nem tremida */
+@media (prefers-reduced-motion: reduce) {
+  .truck, .login__form.is-shaking, .toast { animation: none; }
+  #priority-body tr { transition: none; }
+}

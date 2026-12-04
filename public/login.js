@@ -29,6 +29,24 @@ function showError(code) {
   const box = document.querySelector('#login-error');
   box.textContent = LOGIN_MESSAGES[code] || 'Não foi possível entrar. Tente de novo.';
   box.hidden = false;
+
+  // Tremidinha no formulário. Tira e põe a classe para a animação rodar de novo a cada erro.
+  const form = document.querySelector('#login-form');
+  form.classList.remove('is-shaking');
+  void form.offsetWidth; // força o navegador a "esquecer" a animação anterior
+  form.classList.add('is-shaking');
+}
+
+// Troca o texto do botão. Carregando: bolinha girando + "Entrando…".
+function setButtonLoading(button, loading) {
+  button.disabled = loading;
+  if (loading) {
+    const spinner = document.createElement('span');
+    spinner.className = 'spinner spinner--light';
+    button.replaceChildren(spinner, 'Entrando…');
+  } else {
+    button.textContent = 'Entrar';
+  }
 }
 
 async function handleLogin(event) {
@@ -43,8 +61,7 @@ async function handleLogin(event) {
     return;
   }
 
-  button.disabled = true;
-  button.textContent = 'Entrando…';
+  setButtonLoading(button, true);
   try {
     const { status, body } = await postLogin(email, password);
     if (status === 200) {
@@ -56,8 +73,7 @@ async function handleLogin(event) {
   } catch (networkError) {
     showError('API_UNAVAILABLE');
   }
-  button.disabled = false;
-  button.textContent = 'Entrar';
+  setButtonLoading(button, false);
 }
 
 function init() {

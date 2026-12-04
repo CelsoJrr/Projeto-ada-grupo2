@@ -300,6 +300,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu os textos a partir do que foi feito.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · front · animações no login e no painel
+- **O que mudou:** no login, um caminhão atravessa o lado escuro em loop, o formulário dá uma tremidinha quando o login falha e o botão mostra uma bolinha girando com "Entrando…". No painel, os números do resumo sobem do 0 na primeira vez que a tela abre e, ao expedir, a linha do material desliza e some e aparece um aviso verde "Expedido no veículo X" no canto da tela. Quem pede menos movimento no sistema operacional não vê as animações.
+- **Arquivos:** `public/login.html`, `public/login.js`, `public/app.js`, `public/styles.css`
+- **Por quê:** deixar as telas mais vivas para a apresentação.
+- **Contratos:** nenhum. As telas do painel são da área da Franciele (Integrante 5), que precisa ser avisada.
+- **Como testar:** abrir `login.html?mock`, errar a senha (tremidinha), entrar com admin@flowstock.com.br / admin (bolinha e números subindo) e clicar em "Expedir agora" (linha sai e aviso verde). Testado com o Playwright nos dados simulados.
+- **Uso de IA:** Claude escreveu o HTML, o CSS e o JS das animações e testou no navegador. A barra de capacidade dos veículos ficou de fora, porque a API não manda a carga atual de cada veículo.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
