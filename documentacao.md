@@ -291,6 +291,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude reescreveu o texto.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · docs · minha parte atualizada (login e Render)
+- **O que mudou:** no `docs/banco-de-dados.md`, acrescentei os testes do login, uma seção sobre o sistema online no Render (como atualizar e o que acontece no plano grátis), o login e o Render no uso de IA e 2 perguntas da defesa. No README, a seção 11 e a linha de uso de IA agora citam a integração com o back-end, o login e o Render.
+- **Arquivos:** `docs/banco-de-dados.md`, `README.md`
+- **Por quê:** a documentação da minha parte só falava do banco, e eu também fiz o login e a publicação no Render.
+- **Contratos:** nenhum.
+- **Como testar:** abrir os 2 arquivos no GitHub e conferir as seções novas.
+- **Uso de IA:** Claude escreveu os textos a partir do que foi feito.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
