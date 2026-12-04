@@ -51,6 +51,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude Code escreveu as rotas e os testes e os executou (Node 24; não testado no Node 18 nem com o PostgreSQL). Foi rejeitado alterar o `src/app.js` nesta tarefa, por ser da área do Integrante 3.
 - **Pendências:** o Integrante 3 precisa registrar o router no `app.js`; depende do merge da #6.
 
+### 2026-12-04 · #20 · minha parte no README
+- **O que mudou:** no README, alternativas do catálogo (Map para veículos, Set para IDs e `sort` para escolher o veículo) na seção 5, custo de construir o índice de materiais na seção 6, testes do catálogo na seção 8 e a minha linha no registro de uso de IA na seção 13.
+- **Arquivos:** `README.md`, `documentacao.md`.
+- **Por quê:** a #20 pede que cada integrante complete a própria parte do README com estruturas, alternativas, Big O, testes e uso de IA.
+- **Contratos:** nenhum
+- **Como testar:** ler as seções 5, 6, 8 e 13 do README. Os testes citados foram conferidos com os arquivos em `tests/`.
+- **Uso de IA:** Claude Code escreveu os textos a partir do código e dos registros anteriores. Foi rejeitado mexer nos `TODO` das seções 4 e 7, que são da área do Integrante 2.
+- **Pendências:** nenhuma da minha parte. Continuam no README os `TODO` das seções 4 e 7 e as linhas de IA dos outros integrantes.
+
 ## Integrante 2 · Priorização e fila
 
 ### 2026-12-03 · #8 · cálculo de prioridade
