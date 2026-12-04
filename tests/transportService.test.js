@@ -75,6 +75,30 @@ async function testService() {
   console.assert(listed.length === 5 && listed.every(isValidVehicle), 'o serviço devolve só veículos válidos');
 }
 
+// Entrega concluída: libera o veículo ou explica por que não liberou.
+async function testRelease() {
+  const vehicles = await listVehicles();
+  const service = createTransportService({
+    async listVehicles() { return vehicles; },
+    async releaseVehicle(id) {
+      const vehicle = vehicles.find((v) => v.id === id);
+      if (!vehicle || vehicle.status !== 'busy') return null;
+      vehicle.status = 'available';
+      return { ...vehicle };
+    },
+  });
+
+  const released = await service.releaseVehicle('VEI-004');
+  console.assert(released.status === 'available', 'veículo ocupado é liberado');
+
+  const errorOf = (id) => service.releaseVehicle(id).then(() => null, (error) => error);
+  const notBusy = await errorOf('VEI-001');
+  console.assert(notBusy.code === 'VEHICLE_NOT_BUSY' && notBusy.statusCode === 409, 'veículo livre dá 409');
+  const missing = await errorOf('VEI-999');
+  console.assert(missing.code === 'VEHICLE_NOT_FOUND' && missing.statusCode === 404, 'veículo inexistente dá 404');
+}
+
 testMock();
 testCompatibility();
 testService();
+testRelease();
