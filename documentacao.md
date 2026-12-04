@@ -165,6 +165,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude copiou o desenho do logo do `public/index.html` e das cores do `public/styles.css` e ajustou os testes. Testado com e sem banco.
 - **Pendências:** nenhuma.
 
+### 2026-12-03 · #19 · app.js ligado ao PostgreSQL
+- **O que mudou:** o `app.js` passa a usar o `catalogRepository` e o `dispatchRepository` quando o `.env` está preenchido. Sem `.env`, continua com os dados simulados.
+- **Arquivos:** `src/app.js`
+- **Por quê:** a Ana pediu ajuda com a integração; a troca dos repositórios é a tarefa da #19.
+- **Contratos:** nenhum. Os repositórios já seguiam os nomes e formatos da #2. Combinado com a Ana antes de mexer no `app.js`.
+- **Como testar:** com o banco criado (`schema.sql` + `seed.sql`) e o `.env`, rode `npm start`; o terminal mostra "Dados: PostgreSQL". Testado com a sequência da #19: 1º clique sai MAT-001 no VEI-001 (MAT-005 pulado), 2º MAT-002 no VEI-002, 3º MAT-003 no VEI-005, 4º nada é expedido. Depois de reiniciar o servidor, histórico e estados continuam iguais. `npm test` passa com e sem `.env`.
+- **Uso de IA:** Claude escreveu a troca e rodou o teste ponta a ponta; mantive os dados simulados como alternativa para quem não tiver o banco instalado.
+- **Pendências:** testar pela interface no meu PC.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
