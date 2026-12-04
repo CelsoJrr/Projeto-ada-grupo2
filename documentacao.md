@@ -109,6 +109,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Antigravity implementou `reportService`, `dispatchRoutes`, a montagem inicial com mocks em `src/app.js`, os testes e o registro em `documentacao.md`, e verificou a suíte e as 4 rotas HTTP localmente.
 - **Pendências:** na `main`, mesclar antes a `#11` (PR `#38`), a `#6` (`createTransportService`/`findCompatibleVehicle`) e a `#7` (`src/routes/catalogRoutes.js`); depois, na tarefa de integração com o banco, trocar os repositórios simulados de `src/app.js` pelos repositórios PostgreSQL do Integrante 4.
 
+### 2026-12-04 · #20 · seção de Expedição e API e uso de IA no README
+- **O que mudou:** criação de `docs/expedicao-e-api.md` com fluxo da expedição (RN11–12), contratos da API, testes, uso de IA detalhado e perguntas de defesa; atualização da seção 11 (nome Ana Maciel e link para `docs/expedicao-e-api.md`) e da seção 13 (linha de uso de IA da Integrante 3) no `README.md`.
+- **Arquivos:** `docs/expedicao-e-api.md`, `README.md`, `documentacao.md`
+- **Por quê:** atender aos requisitos da issue `#20` para o módulo do Integrante 3 sem sobrescrever as seções dos demais integrantes.
+- **Contratos:** nenhum contrato alterado.
+- **Como testar:** abrir `README.md`, conferir a linha da Integrante 3 nas seções 11 e 13 e verificar os links para `docs/expedicao-e-api.md` e `docs/api.md`; rodar `npm test`.
+- **Uso de IA:** Antigravity redigiu `docs/expedicao-e-api.md` e atualizou `README.md` e `documentacao.md` com base no código e nos registros reais das entregas `#3`, `#11` e `#12`.
+- **Pendências:** os demais integrantes preencherem suas próprias linhas e removerem os `TODO` restantes na `#20`.
+
 ## Integrante 4 · PostgreSQL e SQL
 
 ### 2026-12-03 · #13 · schema e dados fictícios

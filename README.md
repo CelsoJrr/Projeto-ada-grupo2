@@ -264,11 +264,15 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 |------------|--------|---------------------|
 | `TODO: nome` | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
 | `TODO: nome` | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
-| `TODO: nome` | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
+| Ana Maciel | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
 | Isadora Militão Neves | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, tela de login (`login.html` e rota `POST /api/login`) |
 | `TODO: nome` | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
+
+### Expedição e API (Integrante 3)
+
+Fluxo da expedição (RN11–12), contratos da API e testes: [docs/expedicao-e-api.md](docs/expedicao-e-api.md)
 
 ### Banco de dados (Integrante 4)
 
@@ -292,6 +296,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
 | Banco de dados (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
+| Expedição e API (Ana Maciel) | Estrutura Express (`#3`), `dispatchService` (`#11`), `reportService` e `dispatchRoutes` (`#12`), contratos em `docs/api.md` e testes com `console.assert` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` e `transportService.js`) antes do merge, usar classes ou adicionar framework de testes |
 | `TODO` | `TODO` | `TODO` |
 
 ---
