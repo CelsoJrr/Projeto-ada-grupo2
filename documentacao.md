@@ -264,6 +264,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude escreveu o texto a partir das telas e do código.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · README · sumário em duas colunas
+- **O que mudou:** o sumário voltou a ser lista, agora dividida em duas colunas de 7 itens.
+- **Arquivos:** `README.md`
+- **Por quê:** os links um ao lado do outro ficaram difíceis de ler; em duas colunas o sumário fica curto e organizado.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e clicar nos links do sumário.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
