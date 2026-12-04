@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
@@ -11,6 +13,8 @@ const priorityService = require('./priority/priorityService');
 const { createDispatchService } = require('./dispatch/dispatchService');
 const { createReportService } = require('./reports/reportService');
 const createDispatchRoutes = require('./routes/dispatchRoutes');
+const catalogRepository = require('./database/catalogRepository');
+const dispatchRepository = require('./database/dispatchRepository');
 
 // Fallback temporário enquanto a issue #6 não entra na main.
 function findCompatibleVehicleFallback(material, vehicles) {
@@ -118,8 +122,12 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Repositórios simulados enquanto os mocks são usados antes da integração com PostgreSQL.
-const repositories = createMockRepositories();
+// Com o .env preenchido, os dados vêm do PostgreSQL (Integrante 4).
+// Sem o .env, o sistema usa os dados simulados, para rodar sem banco.
+const usingDatabase = Boolean(process.env.PGDATABASE);
+const repositories = usingDatabase
+  ? { ...catalogRepository, ...dispatchRepository }
+  : createMockRepositories();
 
 // Serviços (Integrantes 1, 2 e 3)
 const materialService = createMaterialService(repositories);
@@ -189,6 +197,7 @@ app.use((err, req, res, next) => {
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Servidor FlowStock rodando em http://localhost:${PORT}`);
+    console.log(usingDatabase ? 'Dados: PostgreSQL' : 'Dados: simulados (sem .env)');
   });
 }
 
