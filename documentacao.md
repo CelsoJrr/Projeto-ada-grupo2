@@ -201,6 +201,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude configurou o serviço e o banco no Render pelo navegador; a senha do banco foi colada por mim, não pela IA.
 - **Pendências:** no plano grátis o site dorme depois de 15 minutos, os dados voltam ao início quando ele acorda, e o banco vence em 03/01/2027. Mudanças no código precisam de "Manual Deploy" no Render.
 
+### 2026-12-04 · #20 · sumário no README
+- **O que mudou:** adicionei um sumário no começo do README, com link para cada uma das 14 seções.
+- **Arquivos:** `README.md`
+- **Por quê:** facilitar a navegação do professor e do grupo no README, que ficou longo.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e clicar nos links do sumário.
+- **Uso de IA:** Claude montou o sumário e conferiu se os links batem com os títulos.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
