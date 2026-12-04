@@ -7,20 +7,45 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="login-page">
-  <main class="login">
-    <div class="login__brand">
-      <span class="brand__logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h6"/></svg>
+  <!-- Lado esquerdo: marca e frase do sistema (some em telas pequenas) -->
+  <aside class="login-hero">
+    <div class="login-hero__brand">
+      <span class="logo logo--small" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path class="logo__l1" d="M6 7h12"/><path class="logo__l2" d="M6 12h9"/><path class="logo__l3" d="M6 17h4"/></svg>
       </span>
-      <span class="login__name">FlowStock</span>
+      <span class="wordmark wordmark--light">Flow<span>Stock</span></span>
     </div>
 
-    <form id="login-form" class="card login__card" novalidate>
-      <h1>Entrar</h1>
-      <p class="muted">Acesse a fila de expedição com o seu email.</p>
+    <div class="login-hero__text">
+      <h2>O material certo sai primeiro, no veículo certo</h2>
+      <p>Priorização por urgência e tempo de espera, com checagem de peso e volume antes de cada expedição.</p>
+    </div>
 
-      <!-- Erro do login (email ou senha incorretos, API fora do ar) -->
-      <div id="login-error" class="message message--error" role="alert" hidden></div>
+    <!-- Caminhão que atravessa a estrada em loop (só enfeite) -->
+    <div class="road" aria-hidden="true">
+      <svg class="truck" viewBox="0 0 64 32">
+        <rect class="truck__box" x="2" y="6" width="36" height="18" rx="2"/>
+        <path class="truck__cab" d="M38 12h12l8 7v5H38z"/>
+        <path class="truck__window" d="M42 14h7l5 5h-12z"/>
+        <circle class="truck__wheel" cx="14" cy="26" r="4"/>
+        <circle class="truck__wheel" cx="48" cy="26" r="4"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- Lado direito: formulário -->
+  <main class="login">
+    <div class="login__brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path class="logo__l1" d="M6 7h12"/><path class="logo__l2" d="M6 12h9"/><path class="logo__l3" d="M6 17h4"/></svg>
+      </span>
+      <span class="wordmark">Flow<span>Stock</span></span>
+      <span class="login__tagline">Logística industrial</span>
+    </div>
+
+    <form id="login-form" class="login__form" novalidate>
+      <h1>Entrar</h1>
+      <p class="muted">Acesse com seu usuário da operação</p>
 
       <label class="field">
         <span>Email</span>
@@ -33,13 +58,17 @@
         <input id="login-password" name="password" type="password" autocomplete="current-password" required>
       </label>
 
+      <!-- Erro do login (email ou senha incorretos, API fora do ar) -->
+      <div id="login-error" class="login__error" role="alert" hidden></div>
+
       <button id="login-button" class="button button--primary button--block" type="submit">Entrar</button>
     </form>
 
-    <p class="login__hint muted small">
-      Usuários de teste: <strong>admin@flowstock.com.br</strong> / admin ·
-      <strong>carla.lima@flowstock.com.br</strong> / 123456
-    </p>
+    <div class="login__users">
+      <strong>Usuários de teste (email / senha)</strong>
+      <div><span>carla.lima@flowstock.com.br / 123456</span><span class="muted">Operadora</span></div>
+      <div><span>admin@flowstock.com.br / admin</span><span class="muted">Administrador</span></div>
+    </div>
   </main>
 
   <!-- Com ?mock na URL, o login usa o JSON simulado, igual ao index.html -->

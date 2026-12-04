@@ -284,17 +284,118 @@ tr.is-highlight td:first-child { color: var(--primary); }
 
 /* ---------- Tela de login ---------- */
 
-.login-page { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
-.login { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 18px; }
-.login__brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.login__name { font-size: 1.4rem; font-weight: 700; }
-.login__card { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
-.login__card h1 { font-size: 1.3rem; }
-.login__hint { text-align: center; }
-.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+.login-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+/* Lado escuro com a marca e a frase */
+.login-hero {
+  display: flex; flex-direction: column; padding: 34px 52px;
+  background: var(--sidebar-bg); color: #fff;
+}
+.login-hero__brand { display: flex; align-items: center; gap: 12px; }
+.login-hero__text { margin: auto 0; max-width: 400px; }
+.login-hero__text h2 { margin: 0 0 16px; font-size: 2.3rem; font-weight: 800; line-height: 1.2; }
+.login-hero__text p { margin: 0; color: var(--sidebar-text); line-height: 1.6; }
+
+/* Logo: quadrado azul com três barras (a última laranja) */
+.logo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: var(--primary); }
+.logo svg { width: 70%; height: 70%; fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.logo__l1 { stroke: #fff; }
+.logo__l2 { stroke: #b9ccff; }
+.logo__l3 { stroke: #f59e42; }
+.logo--small { width: 40px; height: 40px; border-radius: 10px; }
+
+/* Nome: "Flow" escuro e "Stock" azul */
+.wordmark { font-size: 1.9rem; font-weight: 800; color: var(--text); }
+.wordmark span { color: var(--primary); }
+.wordmark--light { font-size: 1.4rem; color: #fff; }
+.wordmark--light span { color: #8ea8ff; }
+
+/* Lado claro com o formulário */
+.login {
+  display: flex; flex-direction: column; justify-content: center; gap: 22px;
+  width: 100%; max-width: 400px; margin: 0 auto; padding: 40px 24px;
+}
+.login__brand { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.login__brand .logo { margin-bottom: 10px; }
+.login__tagline { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.login__form { display: flex; flex-direction: column; gap: 14px; }
+.login__form h1 { margin: 0; font-size: 1.5rem; }
+.login__form > .muted { margin: -8px 0 4px; font-size: 0.9rem; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; }
 .field input {
-  font: inherit; font-weight: 400; padding: 10px 12px;
+  font: inherit; font-weight: 400; padding: 12px 14px;
   border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text);
 }
-.login__card .button { margin-top: 4px; padding: 11px 14px; }
-.login__brand .brand__logo { color: #fff; }
+.field input:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+.login__form .button { margin-top: 4px; padding: 13px 14px; font-weight: 700; }
+
+/* Caixa de erro com ícone de alerta */
+.login__error {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 8px; background: var(--danger-soft); color: var(--danger); font-size: 0.85rem;
+}
+.login__error::before {
+  content: "!"; display: grid; place-items: center; flex: none;
+  width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 50%;
+  font-size: 0.7rem; font-weight: 700;
+}
+.login__error[hidden] { display: none; }
+
+/* Lista de usuários de teste */
+.login__users { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+.login__users strong { font-size: 0.8rem; color: var(--muted); }
+.login__users div { display: flex; justify-content: space-between; }
+
+/* Em telas pequenas, mostra só o formulário */
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-hero { display: none; }
+}
+
+/* ---------- Animações ---------- */
+
+/* Bolinha girando branca, para usar dentro de botão azul */
+.spinner--light { border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
+
+/* Login: estrada com o caminhão atravessando o lado escuro em loop */
+.road { position: relative; height: 52px; margin-top: 24px; overflow: hidden; border-bottom: 2px dashed #3a3f48; }
+.truck { position: absolute; bottom: 2px; left: -90px; width: 84px; height: 42px; stroke: none; animation: truck-drive 9s linear infinite; }
+.truck__box { fill: var(--primary); }
+.truck__cab { fill: #f59e42; }
+.truck__window { fill: #c9ccd3; }
+.truck__wheel { fill: #0d0e11; stroke: #c9ccd3; stroke-width: 1.5; }
+@keyframes truck-drive {
+  from { left: -90px; }
+  to { left: 100%; }
+}
+
+/* Login: tremidinha do formulário quando dá erro */
+.login__form.is-shaking { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* Painel: linha do material expedido desliza para a direita e some */
+#priority-body tr { transition: transform 0.5s ease, opacity 0.5s ease; }
+#priority-body tr.is-leaving { transform: translateX(60px); opacity: 0; }
+#priority-body tr.is-leaving td { background: var(--success-soft); }
+
+/* Painel: aviso verde no canto de baixo */
+.toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10;
+  padding: 12px 18px; border-radius: 10px;
+  background: var(--success); color: #fff; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18);
+  animation: toast-in 0.3s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.toast.is-hiding { opacity: 0; transform: translateY(10px); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Quem pediu menos movimento no sistema não vê caminhão nem tremida */
+@media (prefers-reduced-motion: reduce) {
+  .truck, .login__form.is-shaking, .toast { animation: none; }
+  #priority-body tr { transition: none; }
+}

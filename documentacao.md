@@ -80,6 +80,24 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Codex implementou o serviço e a recursão e verificou os resultados com os dados simulados da #2.
 - **Pendências:** integração com a API após a #3.
 
+### 2026-12-04 · #20 · identificação do Integrante 2 no README
+- **O que mudou:** inclusão do nome Eduardo Padilha com link para o perfil GitHub Jet-black999.
+- **Arquivos:** `README.md`.
+- **Por quê:** identificar o responsável pelo módulo de priorização e fila na seção da equipe.
+- **Contratos:** nenhum.
+- **Como testar:** conferir o nome e o destino do link na linha do Integrante 2.
+- **Uso de IA:** Codex atualizou a linha da equipe e conferiu o texto e o link.
+- **Pendências:** validação local pelo integrante.
+
+### 2026-12-04 · #20 · lista completa de integrantes no README
+- **O que mudou:** preenchimento dos nomes da equipe e inclusão dos links para os perfis do GitHub na tabela de integrantes.
+- **Arquivos:** `README.md`.
+- **Por quê:** identificar as cinco pessoas e facilitar o acesso aos seus perfis.
+- **Contratos:** nenhum.
+- **Como testar:** conferir a ordem dos integrantes, a capitalização dos nomes e os destinos dos links na seção da equipe.
+- **Uso de IA:** Codex atualizou a tabela e conferiu os nomes e links.
+- **Pendências:** validação local pelo integrante.
+
 ## Integrante 3 · Expedição e API
 
 ### 2026-12-03 · #3 · esqueleto do projeto e servidor Express
@@ -227,6 +245,78 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Como testar:** `npm test`; abrir http://localhost:3000, entrar com `admin@flowstock.com.br` / `admin` ou `carla.lima@flowstock.com.br` / `123456`; senha errada mostra "Email ou senha incorretos".
 - **Uso de IA:** Claude escreveu o código e os testes comigo e testou a tela no navegador. Ficou de fora token ou sessão no servidor, para manter simples de explicar.
 - **Pendências:** as rotas da API não são protegidas pelo login (só a tela). No Render, precisa de "Manual Deploy" para o login aparecer.
+
+### 2026-12-04 · login · visual novo da tela de login
+- **O que mudou:** a tela de login ficou com o layout do mockup: lado escuro com a marca e a frase do sistema, e lado claro com o logo, o formulário, o erro com ícone e a lista dos usuários de teste. Tirei os números do mockup (pendentes, expedidos e veículos). Em tela pequena, aparece só o formulário.
+- **Arquivos:** `public/login.html`, `public/styles.css`
+- **Por quê:** deixar a tela igual ao mockup que o grupo escolheu.
+- **Contratos:** nenhum. Os ids usados pelo `login.js` não mudaram.
+- **Como testar:** abrir `public/login.html?mock` ou o site; senha errada mostra o erro, e `admin@flowstock.com.br` / `admin` entra no painel.
+- **Uso de IA:** Claude montou o HTML e o CSS a partir da imagem do mockup e testou no navegador.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · login · senha dos usuários de teste na tela
+- **O que mudou:** a lista de usuários de teste da tela de login agora mostra a senha ao lado do email.
+- **Arquivos:** `public/login.html`
+- **Por quê:** facilitar o login na apresentação.
+- **Contratos:** nenhum.
+- **Como testar:** abrir a tela de login e conferir `carla.lima@flowstock.com.br / 123456` e `admin@flowstock.com.br / admin`.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · README · apresentação do projeto e ferramentas
+- **O que mudou:** no começo do README, expliquei o que o sistema faz, o que dá para fazer em cada tela (login, painel, materiais, veículos e histórico) e coloquei ícones das ferramentas usadas. O sumário ficou com os links um ao lado do outro.
+- **Arquivos:** `README.md`
+- **Por quê:** dar contexto rápido de quem abre o repositório, sem deixar o começo longo.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e conferir o texto, os ícones e os links do sumário.
+- **Uso de IA:** Claude escreveu o texto a partir das telas e do código.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · README · sumário em duas colunas
+- **O que mudou:** o sumário voltou a ser lista, agora dividida em duas colunas de 7 itens.
+- **Arquivos:** `README.md`
+- **Por quê:** os links um ao lado do outro ficaram difíceis de ler; em duas colunas o sumário fica curto e organizado.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e clicar nos links do sumário.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · README · começo mais curto e ícones novos
+- **O que mudou:** tirei do começo do README as 2 linhas sobre a Ada (já estão na Referência) e juntei a explicação do sistema em um parágrafo curto. Os ícones das ferramentas passaram a ser do skillicons.dev (JavaScript, Node.js, Express, PostgreSQL, HTML, CSS, npm, Git e GitHub).
+- **Arquivos:** `README.md`
+- **Por quê:** deixar o começo mais curto e com ícones no estilo que o grupo prefere.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e conferir o texto e os ícones.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · README · texto de abertura mais claro
+- **O que mudou:** reescrevi o parágrafo do começo do README para explicar o que a API é e para que serve, sem detalhes técnicos.
+- **Arquivos:** `README.md`
+- **Por quê:** o texto anterior estava confuso para quem abre o repositório pela primeira vez.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e ler o primeiro parágrafo.
+- **Uso de IA:** Claude reescreveu o texto.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · docs · minha parte atualizada (login e Render)
+- **O que mudou:** no `docs/banco-de-dados.md`, acrescentei os testes do login, uma seção sobre o sistema online no Render (como atualizar e o que acontece no plano grátis), o login e o Render no uso de IA e 2 perguntas da defesa. No README, a seção 11 e a linha de uso de IA agora citam a integração com o back-end, o login e o Render.
+- **Arquivos:** `docs/banco-de-dados.md`, `README.md`
+- **Por quê:** a documentação da minha parte só falava do banco, e eu também fiz o login e a publicação no Render.
+- **Contratos:** nenhum.
+- **Como testar:** abrir os 2 arquivos no GitHub e conferir as seções novas.
+- **Uso de IA:** Claude escreveu os textos a partir do que foi feito.
+- **Pendências:** nenhuma.
+
+### 2026-12-04 · front · animações no login e no painel
+- **O que mudou:** no login, um caminhão atravessa o lado escuro em loop, o formulário dá uma tremidinha quando o login falha e o botão mostra uma bolinha girando com "Entrando…". No painel, os números do resumo sobem do 0 na primeira vez que a tela abre e, ao expedir, a linha do material desliza e some e aparece um aviso verde "Expedido no veículo X" no canto da tela. Quem pede menos movimento no sistema operacional não vê as animações.
+- **Arquivos:** `public/login.html`, `public/login.js`, `public/app.js`, `public/styles.css`
+- **Por quê:** deixar as telas mais vivas para a apresentação.
+- **Contratos:** nenhum. As telas do painel são da área da Franciele (Integrante 5), que precisa ser avisada.
+- **Como testar:** abrir `login.html?mock`, errar a senha (tremidinha), entrar com admin@flowstock.com.br / admin (bolinha e números subindo) e clicar em "Expedir agora" (linha sai e aviso verde). Testado com o Playwright nos dados simulados.
+- **Uso de IA:** Claude escreveu o HTML, o CSS e o JS das animações e testou no navegador. A barra de capacidade dos veículos ficou de fora, porque a API não manda a carga atual de cada veículo.
+- **Pendências:** nenhuma.
 
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado

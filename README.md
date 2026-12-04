@@ -2,18 +2,30 @@
   <img src="docs/logo-titulo.svg" alt="FlowStock" height="56">
 </h1>
 
-Sistema de priorização logística e simulação de expedição de materiais industriais.
-
-Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividade Principal 2: um sistema com estruturas de dados.
+O FlowStock é uma API com tela web para a expedição de uma indústria. Quando vários materiais esperam transporte ao mesmo tempo, ela mostra **qual deve sair primeiro**, pela urgência e pelos dias de espera, e **escolhe um veículo** que aguente o peso e o volume. Serve para a equipe de logística decidir a ordem de saída sem fazer contas na mão e registrar cada envio.
 
 <p align="center">
   <a href="https://flowstock-mfhp.onrender.com"><b>🚀 Abra aqui o FlowStock online</b></a><br>
   <sub>No primeiro acesso, o site pode levar uns 50 segundos para abrir.</sub>
 </p>
 
+| Tela | O que dá para fazer |
+|------|---------------------|
+| **Login** | Entrar com email e senha. Dados errados mostram "Email ou senha incorretos". |
+| **Painel** | Ver o resumo, o ranking dos pendentes e o próximo da fila. **Expedir agora** envia o material no primeiro veículo compatível; se nenhum servir, ele continua pendente e o sistema avisa, sem alterar nada. |
+| **Materiais** | Buscar por código (ex.: `MAT-003`) e filtrar pendentes ou expedidos. |
+| **Veículos** | Ver capacidade e situação de cada veículo. **Entrega concluída** libera o veículo ocupado. |
+| **Histórico** | Ver as expedições feitas, com data, material e veículo. |
+
+**Ferramentas**
+
+<img src="https://skillicons.dev/icons?i=js,nodejs,express,postgres,html,css,npm,git,github" alt="JavaScript, Node.js, Express, PostgreSQL, HTML, CSS, npm, Git e GitHub">
+
 ---
 
 ## Sumário
+
+<table><tr><td valign="top">
 
 - [1. Descrição do sistema](#1-descrição-do-sistema)
 - [2. Como a prioridade é calculada](#2-como-a-prioridade-é-calculada)
@@ -22,6 +34,9 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
 - [5. Alternativas consideradas](#5-alternativas-consideradas)
 - [6. Complexidade (Big O)](#6-complexidade-big-o)
 - [7. Recursão](#7-recursão)
+
+</td><td valign="top">
+
 - [8. Testes](#8-testes)
 - [9. Regras de negócio principais](#9-regras-de-negócio-principais)
 - [10. Como executar](#10-como-executar)
@@ -29,6 +44,8 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
 - [12. Fluxo de trabalho no GitHub](#12-fluxo-de-trabalho-no-github)
 - [13. Registro de uso de IA](#13-registro-de-uso-de-ia)
 - [14. Referência](#14-referência)
+
+</td></tr></table>
 
 ---
 
@@ -262,11 +279,11 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 
 | Integrante | Módulo | Entregas principais |
 |------------|--------|---------------------|
-| `TODO: nome` | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
-| `TODO: nome` | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
-| Ana Maciel | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
-| Isadora Militão Neves | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, tela de login (`login.html` e rota `POST /api/login`) |
-| `TODO: nome` | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
+| [Celso Junior](https://github.com/CelsoJrr) | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
+| [Eduardo Padilha](https://github.com/Jet-black999) | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
+| [Ana Maciel](https://github.com/Ana-Maciel-Say) | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
+| [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, integração do banco com o back-end, tela de login (`login.html` e rota `POST /api/login`) e publicação no Render |
+| [Franciele Neves](https://github.com/francielleneves) | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
 
@@ -295,7 +312,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
-| Banco de dados (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
+| Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
 | Expedição e API (Ana Maciel) | Estrutura Express (`#3`), `dispatchService` (`#11`), `reportService` e `dispatchRoutes` (`#12`), contratos em `docs/api.md` e testes com `console.assert` ([detalhes](docs/expedicao-e-api.md#uso-de-ia)) | Alterar arquivos de outros integrantes (`catalogRoutes.js` e `transportService.js`) antes do merge, usar classes ou adicionar framework de testes |
 | `TODO` | `TODO` | `TODO` |
 

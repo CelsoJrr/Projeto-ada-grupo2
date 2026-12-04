@@ -87,8 +87,20 @@ Para voltar o banco ao estado inicial (antes do ensaio e da apresentação), bas
 
 - `tests/catalogRepository.test.js`: quantidade de materiais e veículos, números como `Number`, data sem erro de fuso, ID inexistente devolvendo `null`.
 - `tests/dispatchRepository.test.js`: expedição válida, material já expedido, veículo ocupado com rollback e os dados continuando no banco depois de reiniciar.
+- `tests/userRepository.test.js`: login com a senha certa, senha errada e email inexistente.
+- `tests/authRoutes.test.js`: a rota `POST /api/login` devolve 200, 400 (campo vazio) e 401 (dados errados).
 
 Sem `.env`, esses testes são pulados, para não quebrar o `npm test` de quem ainda não instalou o PostgreSQL.
+
+## Sistema online (Render)
+
+O FlowStock está publicado no Render: https://flowstock-mfhp.onrender.com
+
+- O servidor (`flowstock`) e o banco PostgreSQL (`flowstock-db`) ficam no próprio Render. Não precisa de outro serviço de banco.
+- Ao iniciar, o Render roda `node src/database/setup.js --demo && npm start`: cria as tabelas, carrega os dados e sobe o servidor.
+- A senha do banco fica nas variáveis de ambiente do Render, nunca no repositório.
+- **Atualizar o site:** depois do merge na `main`, abrir o serviço no Render e clicar em **Manual Deploy → Deploy latest commit**.
+- No plano grátis, o site "dorme" depois de 15 minutos sem uso e leva uns 50 segundos para voltar. Ao voltar, os dados são recarregados do zero.
 
 ## Alternativas consideradas
 
@@ -100,7 +112,7 @@ Sem `.env`, esses testes são pulados, para não quebrar o `npm test` de quem ai
 
 ## Uso de IA
 
-Usei o Claude para escrever as tabelas, os repositórios, o setup e os testes, e para rodar tudo num PostgreSQL de teste antes de subir.
+Usei o Claude para escrever as tabelas, os repositórios, o setup e os testes, e para rodar tudo num PostgreSQL de teste antes de subir. Também usei para fazer a tela de login e para publicar o sistema no Render.
 
 - **Aceitei:** guardar a senha com hash usando pgcrypto (sem dependência nova), converter `NUMERIC` com `Number()`, usar `to_char` na data e pular o teste do banco quando não existe `.env`.
 - **Conferi:** tirei o ROLLBACK de propósito e o teste falhou, então ele testa a transação de verdade.
@@ -116,3 +128,9 @@ Para o banco garantir que um material não seja expedido duas vezes (RN08), mesm
 
 **Por que guardar a senha com hash?**
 Se alguém ler o banco, não descobre a senha. Para conferir o login, o banco calcula o hash da senha digitada e compara.
+
+**O login protege a API?**
+Não, só a tela. Não tem token nem sessão no servidor, porque ficaria fora do escopo do projeto acadêmico.
+
+**Como o back-end sabe se usa o banco?**
+Se o `.env` tem `PGDATABASE`, o `src/app.js` usa os repositórios do PostgreSQL. Sem `.env`, usa dados simulados, para quem ainda não instalou o banco.
