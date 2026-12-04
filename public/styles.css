@@ -224,6 +224,7 @@ tr.is-highlight td:first-child { color: var(--primary); }
 .vehicle__id { font-size: 1.05rem; font-weight: 700; }
 .vehicle__caps { display: flex; justify-content: space-between; font-size: 0.9rem; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 .vehicle__note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+.vehicle__release { width: 100%; margin-top: 10px; padding: 6px 12px; font-size: 0.85rem; }
 
 /* ---------- Mensagens e estados ---------- */
 
@@ -232,7 +233,7 @@ tr.is-highlight td:first-child { color: var(--primary); }
 .alert--error, .message--error { background: var(--danger-soft); color: var(--danger); }
 .message--success { background: var(--success-soft); color: var(--success); }
 .message--warning { background: var(--warning-soft); color: var(--warning); }
-#dispatch-result .message, #search-result .message { margin-bottom: 16px; }
+#dispatch-result .message, #search-result .message, #vehicles-result .message { margin-bottom: 16px; }
 .message ul { margin: 6px 0 0; padding-left: 18px; }
 
 .legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
