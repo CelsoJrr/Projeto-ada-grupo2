@@ -33,6 +33,24 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude Code escreveu o serviço e os testes e os executou (Node 24; não testado no Node 18). Foi rejeitado ler o `Map` direto nas rotas: as funções devolvem cópias para ninguém alterar o índice sem querer.
 - **Pendências:** nenhuma
 
+### 2026-12-03 · #6 · serviço de transporte e veículo compatível
+- **O que mudou:** `createTransportService(repository)`, que devolve `{ listVehicles }` só com veículos válidos, e a função pura `findCompatibleVehicle(material, vehicles)`: entre os disponíveis com peso e volume suficientes, devolve o de menor ID, ou `null`.
+- **Arquivos:** `src/transport/transportService.js`, `tests/transportService.test.js`.
+- **Por quê:** a expedição precisa escolher um veículo de forma previsível. A função percorre o array uma vez (O(v)), sem ordenar nem alterar o que recebe.
+- **Contratos:** segue a #6. `findCompatibleVehicle` é exportada pelo módulo, não pelo objeto do serviço.
+- **Como testar:** `node tests/transportService.test.js`.
+- **Uso de IA:** Claude Code escreveu o serviço e os testes e os executou (Node 24; não testado no Node 18). Foi rejeitado ordenar o array para pegar o menor ID, porque um percurso basta e não mexe nos dados recebidos.
+- **Pendências:** nenhuma
+
+### 2026-12-03 · #7 · rotas do catálogo
+- **O que mudou:** `createCatalogRoutes({ materialService, transportService })` com `GET /api/materials` (lista, ou um material com `?id=`; 404 `MATERIAL_NOT_FOUND`) e `GET /api/vehicles`.
+- **Arquivos:** `src/routes/catalogRoutes.js`, `tests/catalogRoutes.test.js`.
+- **Por quê:** o frontend precisa listar e buscar materiais e veículos. As rotas só chamam os serviços.
+- **Contratos:** segue o `docs/api.md`. O módulo exporta a própria função (`module.exports = createCatalogRoutes`). A rota de materiais chama `load()` a cada pedido, para refletir o estado atual do repositório.
+- **Como testar:** `npm test` ou `node tests/catalogRoutes.test.js`.
+- **Uso de IA:** Claude Code escreveu as rotas e os testes e os executou (Node 24; não testado no Node 18 nem com o PostgreSQL). Foi rejeitado alterar o `src/app.js` nesta tarefa, por ser da área do Integrante 3.
+- **Pendências:** o Integrante 3 precisa registrar o router no `app.js`; depende do merge da #6.
+
 ## Integrante 2 · Priorização e fila
 
 ### 2026-12-03 · #8 · cálculo de prioridade

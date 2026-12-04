@@ -1,4 +1,8 @@
-const { isValidVehicle } = require('../src/transport/transportService');
+const {
+  isValidVehicle,
+  findCompatibleVehicle,
+  createTransportService,
+} = require('../src/transport/transportService');
 const { listVehicles } = require('../src/transport/mockVehicles');
 
 const valid = { id: 'VEI-001', maxWeight: 1000, maxVolume: 4, status: 'available' };
@@ -33,4 +37,44 @@ async function testMock() {
   console.assert(again.length === 5 && again[0].status === 'available', 'listVehicles devolve cópias');
 }
 
+// Compatibilidade, com os veículos da #2.
+async function testCompatibility() {
+  const vehicles = await listVehicles();
+  const find = (weight, volume, list = vehicles) => findCompatibleVehicle({ weight, volume }, list);
+  const truck = { id: 'VEI-010', maxWeight: 1000, maxVolume: 4, status: 'available' };
+
+  console.assert(find(100, 1, [{ ...truck, status: 'busy' }]) === null, 'veículo ocupado não é escolhido');
+  console.assert(find(100, 1, [{ ...truck, status: 'maintenance' }]) === null, 'veículo em manutenção não é escolhido');
+  console.assert(find(1001, 1, [truck]) === null, 'peso insuficiente não é escolhido');
+
+  const vei005 = vehicles.filter((vehicle) => vehicle.id === 'VEI-005');
+  console.assert(find(2500, 12, vei005) === null, 'MAT-004 não cabe no volume do VEI-005');
+  console.assert(find(2500, 12).id === 'VEI-002', 'MAT-004 vai no VEI-002');
+  console.assert(find(1000, 4, [truck]) === truck, 'capacidade exatamente igual é aceita');
+
+  const smaller = { ...truck, id: 'VEI-002' };
+  console.assert(find(100, 1, [truck, smaller]) === smaller, 'escolhe o menor ID fora de ordem');
+  console.assert(find(100, 1, [smaller, truck]) === smaller, 'a ordem do array não muda a escolha');
+  console.assert(find(15000, 20) === null, 'nenhum veículo leva o MAT-005');
+  console.assert(find(100, 1, []) === null, 'lista vazia devolve null');
+
+  const material = Object.freeze({ weight: 120, volume: 0.5 });
+  const reversed = Object.freeze(vehicles.slice().reverse().map((vehicle) => Object.freeze(vehicle)));
+  const before = JSON.stringify(reversed);
+  console.assert(findCompatibleVehicle(material, reversed).id === 'VEI-001', 'MAT-001 vai no VEI-001');
+  console.assert(JSON.stringify(reversed) === before, 'o array e os objetos continuam iguais');
+}
+
+async function testService() {
+  const service = createTransportService({
+    async listVehicles() {
+      return [...(await listVehicles()), { id: 'VEI-099', maxWeight: 0, maxVolume: 1, status: 'available' }];
+    },
+  });
+  const listed = await service.listVehicles();
+  console.assert(listed.length === 5 && listed.every(isValidVehicle), 'o serviço devolve só veículos válidos');
+}
+
 testMock();
+testCompatibility();
+testService();
