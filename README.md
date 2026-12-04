@@ -40,7 +40,27 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
 
 ## Sumário
 
-[1. Descrição do sistema](#1-descrição-do-sistema) · [2. Como a prioridade é calculada](#2-como-a-prioridade-é-calculada) · [3. Arquitetura](#3-arquitetura) · [4. Estruturas de dados usadas](#4-estruturas-de-dados-usadas) · [5. Alternativas consideradas](#5-alternativas-consideradas) · [6. Complexidade (Big O)](#6-complexidade-big-o) · [7. Recursão](#7-recursão) · [8. Testes](#8-testes) · [9. Regras de negócio principais](#9-regras-de-negócio-principais) · [10. Como executar](#10-como-executar) · [11. Equipe e responsabilidades](#11-equipe-e-responsabilidades) · [12. Fluxo de trabalho no GitHub](#12-fluxo-de-trabalho-no-github) · [13. Registro de uso de IA](#13-registro-de-uso-de-ia) · [14. Referência](#14-referência)
+<table><tr><td valign="top">
+
+- [1. Descrição do sistema](#1-descrição-do-sistema)
+- [2. Como a prioridade é calculada](#2-como-a-prioridade-é-calculada)
+- [3. Arquitetura](#3-arquitetura)
+- [4. Estruturas de dados usadas](#4-estruturas-de-dados-usadas)
+- [5. Alternativas consideradas](#5-alternativas-consideradas)
+- [6. Complexidade (Big O)](#6-complexidade-big-o)
+- [7. Recursão](#7-recursão)
+
+</td><td valign="top">
+
+- [8. Testes](#8-testes)
+- [9. Regras de negócio principais](#9-regras-de-negócio-principais)
+- [10. Como executar](#10-como-executar)
+- [11. Equipe e responsabilidades](#11-equipe-e-responsabilidades)
+- [12. Fluxo de trabalho no GitHub](#12-fluxo-de-trabalho-no-github)
+- [13. Registro de uso de IA](#13-registro-de-uso-de-ia)
+- [14. Referência](#14-referência)
+
+</td></tr></table>
 
 ---
 
