@@ -11,24 +11,36 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
   <sub>No primeiro acesso, o site pode levar uns 50 segundos para abrir.</sub>
 </p>
 
+**O que é:** uma aplicação web com API que ajuda a logística a decidir **qual material sai primeiro** e **em qual veículo**. Cada material pendente ganha uma pontuação (urgência + dias de espera) e entra numa fila de prioridade feita do zero. O sistema só expede se houver um veículo livre com peso e volume suficientes, e tudo fica salvo no PostgreSQL.
+
+| Tela | O que dá para fazer |
+|------|---------------------|
+| **Login** | Entrar com email e senha. Dados errados mostram "Email ou senha incorretos". |
+| **Painel** | Ver o resumo, o ranking dos pendentes e o próximo da fila. **Expedir agora** envia o material no primeiro veículo compatível; se nenhum servir, ele continua pendente e o sistema avisa, sem alterar nada. |
+| **Materiais** | Buscar por código (ex.: `MAT-003`) e filtrar pendentes ou expedidos. |
+| **Veículos** | Ver capacidade e situação de cada veículo. **Entrega concluída** libera o veículo ocupado. |
+| **Histórico** | Ver as expedições feitas, com data, material e veículo. |
+
+**Ferramentas**
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![pgAdmin](https://img.shields.io/badge/pgAdmin-336791?logo=postgresql&logoColor=white)
+![node-postgres](https://img.shields.io/badge/node--postgres-336791?logo=postgresql&logoColor=white)
+![dotenv](https://img.shields.io/badge/dotenv-ECD53F?logo=dotenv&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?logo=render&logoColor=white)
+
 ---
 
 ## Sumário
 
-- [1. Descrição do sistema](#1-descrição-do-sistema)
-- [2. Como a prioridade é calculada](#2-como-a-prioridade-é-calculada)
-- [3. Arquitetura](#3-arquitetura)
-- [4. Estruturas de dados usadas](#4-estruturas-de-dados-usadas)
-- [5. Alternativas consideradas](#5-alternativas-consideradas)
-- [6. Complexidade (Big O)](#6-complexidade-big-o)
-- [7. Recursão](#7-recursão)
-- [8. Testes](#8-testes)
-- [9. Regras de negócio principais](#9-regras-de-negócio-principais)
-- [10. Como executar](#10-como-executar)
-- [11. Equipe e responsabilidades](#11-equipe-e-responsabilidades)
-- [12. Fluxo de trabalho no GitHub](#12-fluxo-de-trabalho-no-github)
-- [13. Registro de uso de IA](#13-registro-de-uso-de-ia)
-- [14. Referência](#14-referência)
+[1. Descrição do sistema](#1-descrição-do-sistema) · [2. Como a prioridade é calculada](#2-como-a-prioridade-é-calculada) · [3. Arquitetura](#3-arquitetura) · [4. Estruturas de dados usadas](#4-estruturas-de-dados-usadas) · [5. Alternativas consideradas](#5-alternativas-consideradas) · [6. Complexidade (Big O)](#6-complexidade-big-o) · [7. Recursão](#7-recursão) · [8. Testes](#8-testes) · [9. Regras de negócio principais](#9-regras-de-negócio-principais) · [10. Como executar](#10-como-executar) · [11. Equipe e responsabilidades](#11-equipe-e-responsabilidades) · [12. Fluxo de trabalho no GitHub](#12-fluxo-de-trabalho-no-github) · [13. Registro de uso de IA](#13-registro-de-uso-de-ia) · [14. Referência](#14-referência)
 
 ---
 
