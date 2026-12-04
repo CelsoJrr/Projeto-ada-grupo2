@@ -246,6 +246,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude montou o HTML e o CSS a partir da imagem do mockup e testou no navegador.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · login · senha dos usuários de teste na tela
+- **O que mudou:** a lista de usuários de teste da tela de login agora mostra a senha ao lado do email.
+- **Arquivos:** `public/login.html`
+- **Por quê:** facilitar o login na apresentação.
+- **Contratos:** nenhum.
+- **Como testar:** abrir a tela de login e conferir `carla.lima@flowstock.com.br / 123456` e `admin@flowstock.com.br / admin`.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
