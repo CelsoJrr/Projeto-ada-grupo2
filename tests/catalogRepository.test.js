@@ -7,7 +7,9 @@ if (!process.env.PGDATABASE) {
 
 const pool = require('../src/database/pool');
 const { resetDatabase } = require('../src/database/setup');
-const { listMaterials, getMaterial, listVehicles } = require('../src/database/catalogRepository');
+const {
+  listMaterials, getMaterial, listVehicles, releaseVehicle,
+} = require('../src/database/catalogRepository');
 
 async function run() {
   await resetDatabase();
@@ -28,6 +30,15 @@ async function run() {
 
   console.assert(vehicles[0].id === 'VEI-001', 'veículos ordenados por ID');
   console.assert(typeof vehicles[0].maxWeight === 'number', 'maxWeight vem como Number');
+
+  // Entrega concluída: VEI-004 está ocupado no seed
+  const released = await releaseVehicle('VEI-004');
+  console.assert(released && released.status === 'available', 'veículo ocupado fica disponível');
+  console.assert((await listVehicles())[3].status === 'available', 'a mudança fica salva no banco');
+  console.assert(await releaseVehicle('VEI-004') === null, 'veículo já livre não muda');
+  console.assert(await releaseVehicle('VEI-003') === null, 'veículo em manutenção não é liberado');
+  console.assert(await releaseVehicle('VEI-999') === null, 'ID inexistente retorna null');
+  await resetDatabase(); // deixa o banco como o seed para os outros testes
 }
 
 run()

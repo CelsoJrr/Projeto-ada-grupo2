@@ -29,6 +29,11 @@ function createCatalogRoutes({ materialService, transportService }) {
     res.json(await transportService.listVehicles());
   });
 
+  // Entrega concluída: o veículo ocupado volta a ficar disponível.
+  router.post('/vehicles/:id/release', async (req, res) => {
+    res.json(await transportService.releaseVehicle(req.params.id));
+  });
+
   return router;
 }
 

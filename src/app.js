@@ -113,6 +113,13 @@ function createMockRepositories() {
       dispatches.push({ ...record, materialName: material.name });
       return record;
     },
+    async releaseVehicle(id) {
+      await ensureInitialized();
+      const vehicle = vehicles.find((item) => item.id === id);
+      if (!vehicle || vehicle.status !== VEHICLE_STATUS.BUSY) return null;
+      vehicle.status = VEHICLE_STATUS.AVAILABLE;
+      return { ...vehicle };
+    },
   };
 }
 

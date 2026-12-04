@@ -133,6 +133,17 @@
     if (method === 'GET' && url.pathname === '/api/summary') return { status: 200, body: getSummary() };
     if (method === 'POST' && url.pathname === '/api/dispatch') return dispatchNext();
 
+    const release = url.pathname.match(/^\/api\/vehicles\/([^/]+)\/release$/);
+    if (method === 'POST' && release) {
+      const vehicle = vehicles.find((v) => v.id === decodeURIComponent(release[1]));
+      if (!vehicle) return notFound('VEHICLE_NOT_FOUND', 'Veículo não encontrado');
+      if (vehicle.status !== 'busy') {
+        return { status: 409, body: { error: { code: 'VEHICLE_NOT_BUSY', message: 'O veículo não está ocupado' } } };
+      }
+      vehicle.status = 'available';
+      return { status: 200, body: copy(vehicle) };
+    }
+
     return notFound('ROUTE_NOT_FOUND', 'Rota não encontrada');
   }
 

@@ -20,7 +20,11 @@ const ERROR_MESSAGES = {
   API_UNAVAILABLE: 'Não foi possível conectar à API. Verifique se o servidor está rodando e tente de novo.',
   MATERIAL_NOT_PENDING: 'Este material já tinha sido expedido. Nada foi alterado; a tela foi atualizada.',
   VEHICLE_NOT_ELIGIBLE: 'O veículo escolhido deixou de estar disponível. Nada foi alterado; tente expedir de novo.',
+  VEHICLE_NOT_BUSY: 'Este veículo já estava livre. A tela foi atualizada.',
 };
+
+// Quantos materiais pulados aparecem na mensagem; o resto vira "e mais N".
+const MAX_SKIPPED_SHOWN = 3;
 
 const numberFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
 const dateTimeFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
@@ -104,6 +108,7 @@ const api = {
   listDispatches: () => request('/api/dispatches'),
   getSummary: () => request('/api/summary'),
   dispatch: () => request('/api/dispatch', { method: 'POST' }),
+  releaseVehicle: (id) => request(`/api/vehicles/${encodeURIComponent(id)}/release`, { method: 'POST' }),
 };
 
 // ---------------------------------------------------------------------------
@@ -313,7 +318,8 @@ function renderVehicles() {
         el('span', { text: formatVolume(v.maxVolume) }),
       ]),
       el('p', { className: 'vehicle__note', text: note }),
-    ]);
+      v.status === 'busy' ? releaseButton(v.id) : null,
+    ].filter(Boolean));
   });
   $('#vehicles-grid').replaceChildren(...cards);
   setBlockState('vehicles', 'ready');
@@ -419,12 +425,40 @@ function showApiAlert() {
 // Ações
 // ---------------------------------------------------------------------------
 
+// Mostra só os primeiros pulados, para a mensagem não ficar enorme.
 function skippedDetails(skipped = []) {
-  return skipped.map((item) => {
+  const details = skipped.slice(0, MAX_SKIPPED_SHOWN).map((item) => {
     const material = state.materialsById.get(item.id);
     const name = material ? `${material.name} (${item.id})` : item.id;
     return `${name}: ${SKIP_REASON_LABELS[item.reason] || item.reason}, continua pendente.`;
   });
+  const rest = skipped.length - MAX_SKIPPED_SHOWN;
+  if (rest > 0) details.push(`E mais ${plural(rest, 'material', 'materiais')} sem veículo compatível.`);
+  return details;
+}
+
+// Botão "Entrega concluída" dos veículos ocupados
+function releaseButton(vehicleId) {
+  const button = el('button', { className: 'button vehicle__release', text: 'Entrega concluída', attrs: { type: 'button' } });
+  button.addEventListener('click', () => handleRelease(vehicleId, button));
+  return button;
+}
+
+async function handleRelease(vehicleId, button) {
+  button.disabled = true;
+  const result = $('#vehicles-result');
+  result.replaceChildren();
+  let feedback;
+
+  try {
+    await api.releaseVehicle(vehicleId);
+    feedback = message('success', `${vehicleId} livre:`, 'entrega concluída, o veículo já pode levar outro material.');
+  } catch (error) {
+    feedback = message('error', 'Erro ao liberar:', sentence(error.message));
+  }
+
+  await loadAll();
+  result.replaceChildren(feedback);
 }
 
 async function handleDispatch() {
@@ -449,7 +483,10 @@ async function handleDispatch() {
         details,
       );
     } else {
-      feedback = message('error', 'Nenhum viável:', `${sentence(body.message)} Nada foi alterado.`, details);
+      const noVehicleFree = state.summary && state.summary.availableVehicles === 0;
+      feedback = noVehicleFree
+        ? message('error', 'Nenhum veículo livre:', 'todos estão ocupados ou em manutenção. Conclua uma entrega na tela de Veículos. Nada foi alterado.')
+        : message('error', 'Nenhum viável:', `${sentence(body.message)} Nada foi alterado.`, details);
     }
   } catch (error) {
     feedback = message('error', 'Erro na expedição:', sentence(error.message));
