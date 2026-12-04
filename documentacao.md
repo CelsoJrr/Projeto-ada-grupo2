@@ -192,6 +192,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude conferiu o README com o enunciado e apontou o que estava desatualizado.
 - **Pendências:** nomes da equipe (seção 11), linhas de uso de IA dos outros integrantes (seção 13) e explicação da recursão (seção 7), que cada dono precisa escrever.
 
+### 2026-12-04 · #21 · sistema publicado no Render
+- **O que mudou:** publiquei o FlowStock no Render (site + banco PostgreSQL grátis) e coloquei o link "Abra aqui" no topo do README.
+- **Arquivos:** `README.md`
+- **Por quê:** ter um link público para o professor e o grupo abrirem o sistema sem instalar nada.
+- **Contratos:** nenhum.
+- **Como testar:** abrir https://flowstock-mfhp.onrender.com (o primeiro acesso pode levar uns 50 segundos).
+- **Uso de IA:** Claude configurou o serviço e o banco no Render pelo navegador; a senha do banco foi colada por mim, não pela IA.
+- **Pendências:** no plano grátis o site dorme depois de 15 minutos, os dados voltam ao início quando ele acorda, e o banco vence em 03/01/2027. Mudanças no código precisam de "Manual Deploy" no Render.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.
