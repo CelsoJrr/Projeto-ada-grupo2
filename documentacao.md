@@ -273,6 +273,15 @@ Registro de tudo que muda no projeto. As regras e o modelo de registro estão na
 - **Uso de IA:** Claude fez a alteração.
 - **Pendências:** nenhuma.
 
+### 2026-12-04 · README · começo mais curto e ícones novos
+- **O que mudou:** tirei do começo do README as 2 linhas sobre a Ada (já estão na Referência) e juntei a explicação do sistema em um parágrafo curto. Os ícones das ferramentas passaram a ser do skillicons.dev (JavaScript, Node.js, Express, PostgreSQL, HTML, CSS, npm, Git e GitHub).
+- **Arquivos:** `README.md`
+- **Por quê:** deixar o começo mais curto e com ícones no estilo que o grupo prefere.
+- **Contratos:** nenhum.
+- **Como testar:** abrir o README no GitHub e conferir o texto e os ícones.
+- **Uso de IA:** Claude fez a alteração.
+- **Pendências:** nenhuma.
+
 ## Integrante 5 · Frontend
 ### 2026-12-03 · #17 · página com JSON simulado
 - **O que mudou:** criação da interface seguindo o mockup do grupo, com menu lateral e quatro telas: Painel (resumo, próximo a expedir, ranking e botão de expedir), Materiais (lista, busca por código e filtro por situação), Veículos e Histórico. Cada bloco trata carregamento, erro e lista vazia. A página só consome a API com `fetch` e não recalcula prioridade nem compatibilidade.

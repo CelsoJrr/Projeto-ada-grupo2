@@ -2,16 +2,12 @@
   <img src="docs/logo-titulo.svg" alt="FlowStock" height="56">
 </h1>
 
-Sistema de priorização logística e simulação de expedição de materiais industriais.
-
-Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividade Principal 2: um sistema com estruturas de dados.
+Sistema que decide **qual material industrial sai primeiro** e **em qual veículo**. Cada material pendente ganha uma pontuação (urgência + dias de espera) e entra numa fila de prioridade feita do zero; só é expedido se houver um veículo livre com peso e volume suficientes. Os dados ficam no PostgreSQL.
 
 <p align="center">
   <a href="https://flowstock-mfhp.onrender.com"><b>🚀 Abra aqui o FlowStock online</b></a><br>
   <sub>No primeiro acesso, o site pode levar uns 50 segundos para abrir.</sub>
 </p>
-
-**O que é:** uma aplicação web com API que ajuda a logística a decidir **qual material sai primeiro** e **em qual veículo**. Cada material pendente ganha uma pontuação (urgência + dias de espera) e entra numa fila de prioridade feita do zero. O sistema só expede se houver um veículo livre com peso e volume suficientes, e tudo fica salvo no PostgreSQL.
 
 | Tela | O que dá para fazer |
 |------|---------------------|
@@ -23,18 +19,7 @@ Projeto integrador do módulo **Fundamentos de JavaScript** (Ada Tech), Atividad
 
 **Ferramentas**
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![pgAdmin](https://img.shields.io/badge/pgAdmin-336791?logo=postgresql&logoColor=white)
-![node-postgres](https://img.shields.io/badge/node--postgres-336791?logo=postgresql&logoColor=white)
-![dotenv](https://img.shields.io/badge/dotenv-ECD53F?logo=dotenv&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
-![Render](https://img.shields.io/badge/Render-000000?logo=render&logoColor=white)
+<img src="https://skillicons.dev/icons?i=js,nodejs,express,postgres,html,css,npm,git,github" alt="JavaScript, Node.js, Express, PostgreSQL, HTML, CSS, npm, Git e GitHub">
 
 ---
 
