@@ -282,7 +282,7 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 | [Celso Junior](https://github.com/CelsoJrr) | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
 | [Eduardo Padilha](https://github.com/Jet-black999) | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
 | [Ana Maciel](https://github.com/Ana-Maciel-Say) | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
-| [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, tela de login (`login.html` e rota `POST /api/login`) |
+| [Isadora Militão Neves](https://github.com/isadora-cmn) | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição, integração do banco com o back-end, tela de login (`login.html` e rota `POST /api/login`) e publicação no Render |
 | [Franciele Neves](https://github.com/francielleneves) | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
 
 Todos escrevem a seção do README sobre o próprio módulo, revisam Pull Requests e participam da defesa oral.
@@ -308,7 +308,7 @@ Modelo relacional, transação com rollback e como instalar e rodar o banco: [do
 
 | Onde foi usada | O que foi aceito | O que foi rejeitado e por quê |  
 |----------------|------------------|-------------------------------|
-| Banco de dados (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
+| Banco de dados, login e Render (Isadora) | Tabelas, repositórios, setup e testes; senha com hash usando pgcrypto; tela e rota de login; publicação no Render ([detalhes](docs/banco-de-dados.md#uso-de-ia)) | ORM, para manter o SQL visível e sem dependência extra |
 | `TODO` | `TODO` | `TODO` |
 
 ---
