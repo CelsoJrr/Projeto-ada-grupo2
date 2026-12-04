@@ -258,7 +258,7 @@ Não versionar credenciais: o arquivo `.env` fica no `.gitignore`. Só o `.env.e
 | Integrante | Módulo | Entregas principais |
 |------------|--------|---------------------|
 | `TODO: nome` | **1. Materiais e transporte** | Catálogo, busca por código com Map, seleção de veículo, rotas `GET /api/materials` e `GET /api/vehicles` |
-| `TODO: nome` | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
+| [Eduardo Padilha](https://github.com/Jet-black999) | **2. Priorização e fila** | Cálculo de pontuação, fila própria sem classes, função recursiva, testes `console.assert`, Big O |
 | `TODO: nome` | **3. Expedição e API** | Servidor, rotas de expedição, histórico e resumo, relatórios |
 | Isadora Militão Neves | **4. Banco de dados** | Modelagem PostgreSQL, `schema.sql`, `seed.sql`, consultas parametrizadas, transação de expedição |
 | `TODO: nome` | **5. Frontend** | Página com listas, busca, ranking, botão de expedir e histórico, consumindo a API |
